@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Nexus Wealth</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="logo.webp" as="image">
+<style>
+@font-face{font-family:Inter;font-weight:400 800;font-display:block;src:url(inter.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400 800;font-display:block;src:url(inter-rupee.woff2) format('woff2');unicode-range:U+20B9}
+@font-face{font-family:'Space Grotesk';font-weight:500 700;font-display:block;src:url(grotesk.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:500 700;font-display:block;src:url(grotesk-rupee.woff2) format('woff2');unicode-range:U+20B9}
+@font-face{font-family:Figures;font-weight:700;font-display:block;src:url(figures.woff2) format('woff2')}
+@font-face{font-family:Cinzel;font-weight:600 700;font-display:block;src:url(cinzel.woff2) format('woff2')}
+#root{opacity:0}#root.on{opacity:1;transition:opacity .45s ease-out}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
+#setup{max-width:420px;margin:0 auto;padding:40px 22px;display:none}
+#setup h1{font:700 26px 'Space Grotesk',sans-serif;margin:0 0 6px}#setup h1 span{color:#F2CF5B}
+#setup p{color:#a3a3a3;font-size:13px;line-height:1.5}
+#setup label{display:block;font-size:12px;color:#d6c48a;margin:14px 0 6px}
+#setup input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #3a2f10;background:#0a0a0a;color:#fff;font-size:14px}
+#setup button{width:100%;margin-top:18px;padding:15px;border-radius:14px;border:none;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#F2CF5B,#B8860B);color:#1a1200}
+#setup .ghost{background:none;border:1px solid #333;color:#ddd;font-weight:600}
+#nxAsk{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(20px + var(--sat)) 20px calc(20px + var(--sab));background:rgba(0,0,0,.78);outline:none}
+.nxaskin{width:100%;max-width:360px;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:22px;border-radius:24px;border:1px solid rgba(242,207,91,.55);background:linear-gradient(160deg,#1b1505,#0b0b0b 60%);animation:rise .22s ease both}
+.nxaskin h2{margin:0 0 12px;font:700 19px 'Space Grotesk',sans-serif;color:#F2CF5B}.nxaskin dl{margin:0 0 18px;display:grid;gap:12px}
+.nxaskin dt{font-size:13px;color:#b8b8b8}.nxaskin dd{margin:3px 0 0;font-size:16px;overflow-wrap:anywhere}.nxaskin dd b{font-weight:700}.nxaskin s{color:#a3a3a3}.nxarr{color:#a3a3a3;font-size:14px}
+.nxaskb{display:flex;gap:10px}.nxaskb button{flex:1;min-height:48px;border-radius:14px;border:none;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;background:linear-gradient(135deg,#F2CF5B,#B8860B);color:#1a1200}.nxaskb .ghost{background:#161616;border:1px solid #444;color:#eee}
+#root .nxdraft{outline:2px solid #F2CF5B!important;outline-offset:2px}
+#nxVault{position:fixed;inset:0;z-index:50;overflow-y:auto;background:rgba(0,0,0,.94);outline:none}
+.nxvin{max-width:440px;margin:0 auto;padding:calc(24px + var(--sat)) 18px calc(28px + var(--sab));box-sizing:border-box;font-size:14px;line-height:1.45}
+.nxvin h2{font:700 24px 'Space Grotesk',sans-serif;color:#F2CF5B;margin:0}.nxvin h3{font-size:14px;color:#d6c48a;margin:22px 0 4px}.nxvin p{color:#b8b8b8;margin:6px 0 16px}
+.nxvcard{display:grid;gap:6px;padding:16px;margin-bottom:12px;border-radius:18px;border:1px solid #2a2a2a;background:#0c0c0c}.nxvcard span{color:#c4c4c4}.nxvcard.ask{border-color:#F2CF5B}
+.nxvrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1f1f1f}.nxvrow span{flex:1 1 170px}
+.nxvin button{min-height:46px;padding:0 16px;border-radius:14px;border:none;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;background:linear-gradient(135deg,#F2CF5B,#B8860B);color:#1a1200}.nxvin button.ghost{background:none;border:1px solid #444;color:#eee;font-weight:600}.nxvin>button{width:100%;margin-top:22px}
+#err{color:#F87171;font-size:13px;margin-top:10px}
+</style>
+<script>
+// The Android app draws edge to edge and tells the page how much room the status and navigation bars need
+window.nxInsets = function (v) { var p = String(v).split(','); document.documentElement.style.setProperty('--sat', (parseFloat(p[0]) || 0) + 'px'); document.documentElement.style.setProperty('--sab', (parseFloat(p[1]) || 0) + 'px'); };
+try { if (window.NexusNative && NexusNative.insets) nxInsets(NexusNative.insets()); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="setup">
+  <h1>Nexus <span>Wealth</span></h1>
+  <p>One-time setup. Paste your Google Sheet web app link and the secret token from the sheet's Apps Script (the TOKEN line). Both stay only on this phone.</p>
+  <label for="u">Web app link (ends with /exec)</label><input id="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <label for="t">Secret token</label><input id="t" placeholder="Token from the script" autocomplete="off">
+  <button id="save">Connect sheet</button>
+  <button id="skip" class="ghost">Skip for now (no stock sync)</button>
+  <div id="err"></div>
+</div>
+<div id="root"></div>
+<script src="react.production.min.js"></script>
+<script src="react-dom.production.min.js"></script>
+<script src="dc.js"></script>
+<script src="season.js"></script>
+<script src="app.js"></script>
+<button id="nxInst" style="display:none;position:fixed;top:calc(var(--sat) + 14px);right:14px;z-index:9999;padding:9px 16px;border-radius:999px;border:1px solid rgba(242,207,91,.7);background:linear-gradient(135deg,#3a2a06,#0b0803);color:#F2CF5B;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 0 18px rgba(242,207,91,.35);cursor:pointer">⬇ INSTALL APP</button>
+<div id="nxTip" style="display:none;position:fixed;left:16px;right:16px;bottom:24px;z-index:9999;padding:14px 16px;border-radius:16px;background:#0b0803;border:1px solid rgba(242,207,91,.5);color:#eee;font:13px/1.45 Inter,system-ui,sans-serif"></div>
+<script>
+(function () {
+  var bip = null, b = document.getElementById('nxInst'), tip = document.getElementById('nxTip');
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+  var installed = function () { return !!window.NexusNative || matchMedia('(display-mode: standalone)').matches || navigator.standalone || document.referrer.indexOf('android-app://') === 0; };
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); bip = e; });
+  window.addEventListener('appinstalled', function () { b.style.display = 'none'; });
+  var say = function (h) { tip.innerHTML = h; tip.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function () { tip.style.display = 'none'; }, 9000); };
+  b.onclick = function () {
+    if (bip) { bip.prompt(); bip.userChoice.then(function () { bip = null; }); return; }
+    if (android) { location.href = 'NexusWealth.apk'; say('Downloading <b>Nexus Wealth</b> app. Open the file when it finishes and tap <b>Install</b> (allow installing from this source if asked).'); return; }
+    if (ios) { say('Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.'); return; }
+    say('Open this link on your phone to install the app.');
+  };
+  setInterval(function () { b.style.display = !installed() && !(window.__app && window.__app.state && window.__app.state.auth) ? 'block' : 'none'; }, 700);
+})();
+</script>
+</body>
+</html>

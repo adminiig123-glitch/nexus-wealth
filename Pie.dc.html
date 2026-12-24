@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D pie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}
+.pw{position:relative;width:100%;max-width:300px;aspect-ratio:300/190;animation:pieBob 4s ease-in-out infinite;will-change:transform}
+.pw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pf{position:absolute;left:6.667%;width:86.667%;aspect-ratio:1;pointer-events:none}
+.pf.o{top:44.2%;transform:translateY(-50%) scaleY(.5538)}
+.pf.r{top:59%;transform:translateY(-50%) scaleY(.42)}
+.pf i{position:absolute;inset:0;border-radius:50%;will-change:transform}
+.pf.o i{background:conic-gradient(transparent 0 8%,#FFF3B0 19%,transparent 19.5% 58%,#93C5FD 66%,transparent 66.5%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 3.4s linear infinite}
+.pf.r i{border:1.5px solid rgba(242,207,91,.55);box-sizing:border-box;animation:ripple 3s ease-out infinite}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: Inter, sans-serif; color: #fff; background: transparent">
+<div style="min-height: 40px; text-align: center; display: flex; flex-direction: column; justify-content: center">
+<div style="font-size: 15px; font-weight: 700; color: {{selColor}}; transition: color .3s">{{selLabel}}</div>
+<div style="font-size: 12px; color: #b5b5b5">{{selSub}}</div>
+</div>
+<div class="pw"><div class="pf r" aria-hidden="true"><i></i><i style="animation-delay: 1.5s"></i></div><svg viewBox="0 0 300 190" role="img" aria-label="{{aria}}">
+<defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"></stop><stop offset=".3" stop-color="#E8B923"></stop><stop offset=".55" stop-color="#A8770A"></stop><stop offset=".8" stop-color="#F2CF5B"></stop><stop offset="1" stop-color="#B8860B"></stop></linearGradient>
+<linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#C9CED6"></stop><stop offset=".6" stop-color="#7D848F"></stop><stop offset="1" stop-color="#E6E9EE"></stop></linearGradient>
+<radialGradient id="gGloss" cx=".38" cy=".22" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".6"></stop><stop offset=".45" stop-color="#fff" stop-opacity=".1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"></stop><stop offset=".5" stop-color="#777" stop-opacity=".25"></stop><stop offset="1" stop-color="#fff" stop-opacity=".7"></stop></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"></stop><stop offset=".16" stop-color="#fff" stop-opacity="0"></stop><stop offset=".3" stop-color="#fff" stop-opacity=".28"></stop><stop offset=".42" stop-color="#000" stop-opacity=".3"></stop><stop offset=".56" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".7" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".4"></stop></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".6"></stop><stop offset=".25" stop-color="#fff" stop-opacity=".22"></stop><stop offset=".45" stop-color="#000" stop-opacity=".15"></stop><stop offset=".7" stop-color="#fff" stop-opacity=".35"></stop><stop offset="1" stop-color="#000" stop-opacity=".6"></stop></linearGradient>
+<filter id="fGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<ellipse cx="150" cy="118" rx="140" ry="62" fill="#000" opacity="{{shadowOp}}"></ellipse>
+<sc-for list="{{side}}" as="s" hint-placeholder-count="8"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{sideOp}}" style="transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<path d="M20 84 A130 72 0 0 0 280 84 L280 102 A130 72 0 0 1 20 102 Z" fill="url(#gWall)" pointer-events="none"></path>
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="6"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{topOp}}" stroke="{{s.stroke}}" stroke-width="{{s.sw}}" filter="{{s.flt}}" onClick="{{s.pick}}" style="cursor: pointer; transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gChrome)" pointer-events="none"></ellipse>
+<ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gGloss)" pointer-events="none"></ellipse>
+<ellipse cx="150" cy="84" rx="62" ry="34" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1" pointer-events="none"></ellipse>
+<ellipse cx="150" cy="84" rx="130" ry="72" fill="none" stroke="url(#gRim)" stroke-width="1.5" pointer-events="none"></ellipse>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><text x="{{l.x}}" y="{{l.y}}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none" style="transform: translate({{l.dx}}px, {{l.dy}}px); transition: transform .35s">{{l.t}}</text></sc-for>
+</svg><div class="pf o" aria-hidden="true"><i></i></div></div>
+<sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}"><div class="scr" style="{{legStyle}}">
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="6">
+<button class="nxchip" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; white-space: nowrap; border-radius: 999px; border: 1px solid {{s.chipBorder}}; background: {{s.chipBg}}; color: #fff; font: 600 12px Inter, sans-serif; cursor: pointer; transition: all .25s"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{s.swatch}}"></span>{{s.label}}</button>
+</sc-for>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items":{"editor":null},"glass":{"editor":"boolean","default":false},"nolegend":{"editor":"boolean","default":false},"$preview":{"width":360,"height":330}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = this.props.items ?? [
+      { label: 'Stocks', value: 40, fill: '#3B82F6', dark: '#1E3A8A', swatch: '#3B82F6' },
+      { label: 'Gold', value: 25, fill: 'url(#gGold)', dark: '#7A5C0E', swatch: 'linear-gradient(135deg,#FFF3B0,#B8860B)' },
+      { label: 'Silver', value: 10, fill: 'url(#gSilver)', dark: '#555B63', swatch: 'linear-gradient(135deg,#fff,#7D848F)' },
+      { label: 'Real Estate', value: 25, fill: '#B07A4F', dark: '#5E3E25', swatch: '#B07A4F' }
+    ];
+    const sel = this.state && this.state.sel != null ? this.state.sel : null;
+    const total = items.reduce((a, b) => a + b.value, 0) || 1;
+    const cx = 150, cy = 84, rx = 130, ry = 72, D = 18;
+    const pt = (a, y) => (cx + rx * Math.cos(a)).toFixed(1) + ' ' + (y + ry * Math.sin(a)).toFixed(1);
+    let a = -Math.PI / 2;
+    const slices = [], side = [], labels = [];
+    items.forEach((it, i) => {
+      const sweep = (it.value / total) * Math.PI * 2;
+      const a0 = a, a1 = a + sweep, mid = a0 + sweep / 2; a = a1;
+      const big = sweep > Math.PI ? 1 : 0;
+      const path = (y) => 'M' + cx + ' ' + y + ' L' + pt(a0, y) + ' A' + rx + ' ' + ry + ' 0 ' + big + ' 1 ' + pt(a1, y) + ' Z';
+      const on = sel === i, off = on ? 16 : 0;
+      const dx = (Math.cos(mid) * off).toFixed(1), dy = (Math.sin(mid) * off * 0.6 - (on ? 6 : 0)).toFixed(1);
+      for (let k = D; k > 0; k -= 2) side.push({ d: path(cy + k), fill: it.dark, dx, dy });
+      const pick = () => this.setState({ sel: on ? null : i });
+      slices.push({ d: path(cy), fill: it.fill, stroke: on ? '#FFF3B0' : 'rgba(255,255,255,.5)', sw: on ? 2.2 : 0.9, flt: on ? 'url(#fGlow)' : 'none', dx, dy, pick,
+        on, label: it.label, swatch: it.swatch, chipBorder: on ? '#fff' : 'rgba(255,255,255,.18)', chipBg: on ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.04)' });
+      const pct = Math.round(it.value / total * 100);
+      if (pct >= 6) labels.push({ x: (cx + rx * 0.62 * Math.cos(mid)).toFixed(1), y: (cy + ry * 0.62 * Math.sin(mid) + 4).toFixed(1), t: pct + '%', dx, dy });
+    });
+    const s = sel != null ? items[sel] : null;
+    const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    return {
+      showLegend: !this.props.nolegend,
+      legStyle: 'display: flex; gap: 8px; padding: 4px 12px; box-sizing: border-box; max-width: 100%;' + (items.length > 4 ? ' overflow-x: auto; width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 40px' : ' flex-wrap: wrap; justify-content: center'),
+      slices, side, labels, topOp: this.props.glass ? 0.9 : 1, sideOp: this.props.glass ? 0.85 : 1, shadowOp: this.props.glass ? 0.25 : 0.7,
+      selLabel: s ? s.label : 'Tap a slice',
+      selSub: s ? fmt(s.value) + ' · ' + Math.round(s.value / total * 100) + '%' : items.length + ' components',
+      selColor: s ? (s.swatch.indexOf('gradient') > -1 ? '#F2CF5B' : s.swatch) : '#fff',
+      aria: '3D pie chart of ' + items.map((x) => x.label).join(', ')
+    };
+  }
+}
+</script>
+</body>
+</html>
