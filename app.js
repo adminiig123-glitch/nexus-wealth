@@ -107,7 +107,23 @@
   const SHEET = window.SHEET = { rows: [], draft: {}, status: 'Not connected', cfg: JSON.parse(localStorage.getItem('nw_cfg') || 'null'), timers: {} };
   try { const c = JSON.parse(localStorage.getItem('nw_rows') || 'null'); if (c) SHEET.rows = c; } catch (e) {}
   const stamp = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  function setRows(rows) { SHEET.rows = rows; localStorage.setItem('nw_rows', JSON.stringify(rows)); SHEET.status = 'Synced with Google Sheet · ' + stamp(); rerender(); }
+  // Changes meant for the sheet wait here (kept on the phone) until the sheet has confirmed them
+  SHEET.queue = []; try { const q = JSON.parse(localStorage.getItem('nw_queue') || '[]'); if (Array.isArray(q)) SHEET.queue = q; } catch (e) {}
+  const keepQ = () => { try { localStorage.setItem('nw_queue', JSON.stringify(SHEET.queue)); } catch (e) {} };
+  const nameKey = (c) => String(c || '').trim().toLowerCase();
+  const waitText = () => 'Waiting to send ' + SHEET.queue.length;
+  // Rows as the sheet has them, with the changes that are still waiting put on top
+  function withQueue(rows) {
+    let out = rows.map((x) => Object.assign({}, x));
+    SHEET.queue.forEach((b) => { const x = out.find((o) => nameKey(o.company) === nameKey(b.company));
+      if (b.action === 'remove') out = out.filter((o) => o !== x);
+      else if (b.action === 'setQty') { if (x) x.qty = b.qty; }
+      else if (b.action === 'setLtp') { if (x) x.ltp = b.ltp; }
+      else if (b.action === 'add') { if (x) x.qty = b.qty; else out.push({ company: b.company, ticker: b.ticker || '', qty: b.qty, ltp: b.ltp || 0 }); } });
+    return out;
+  }
+  function setRows(rows) { SHEET.rows = withQueue(rows); localStorage.setItem('nw_rows', JSON.stringify(SHEET.rows)); SHEET.status = SHEET.queue.length ? waitText() : 'Synced with Google Sheet · ' + stamp(); rerender(); }
+  if (SHEET.queue.length) SHEET.rows = withQueue(SHEET.rows); // changes typed just before the app was closed
   try { const h = JSON.parse(localStorage.getItem('nw_hist') || 'null'); if (h) { SHEET.nwh = h.nwh; SHEET.nwd = h.nwd; } } catch (e) {}
   function setHist(j) { SHEET.nwh = j.nwh || []; SHEET.nwd = j.nwd || []; localStorage.setItem('nw_hist', JSON.stringify({ nwh: SHEET.nwh, nwd: SHEET.nwd })); }
   // Store net worth in the sheet: today's row in "NWH Daily", this month in "NWH" (script never overwrites typed months).
@@ -124,23 +140,48 @@
   SHEET.nwh = SHEET.nwh || []; SHEET.nwd = SHEET.nwd || [];
   SHEET.load = async function () {
     if (!SHEET.cfg) return;
+    if (SHEET.queue.length) await SHEET.flush();
+    const seen = sent;
     try { SHEET.status = 'Syncing…'; rerender();
       const r = await fetch(SHEET.cfg.url + '?token=' + encodeURIComponent(SHEET.cfg.token)); const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'error'); if (j.gold22) { SHEET.gold22 = j.gold22; localStorage.setItem('nw_gold22', j.gold22); } if (j.nwh) setHist(j); SHEET.loaded = true; setTimeout(logNw, 4000); if (j.fx && Object.keys(j.fx).length) { window.FX = j.fx; localStorage.setItem('nw_fx', JSON.stringify(j.fx)); } setRows(j.rows);
-    } catch (e) { SHEET.status = 'Offline · showing last sync'; rerender(); }
+      if (!j.ok) throw new Error(j.error || 'error'); if (j.gold22) { SHEET.gold22 = j.gold22; localStorage.setItem('nw_gold22', j.gold22); } if (j.nwh) setHist(j); SHEET.loaded = true; setTimeout(logNw, 4000); if (j.fx && Object.keys(j.fx).length) { window.FX = j.fx; localStorage.setItem('nw_fx', JSON.stringify(j.fx)); } if (seen === sent) setRows(j.rows); else setRows(SHEET.rows); // a change was saved meanwhile: this answer is older
+    } catch (e) { SHEET.status = SHEET.queue.length ? waitText() : 'Offline · showing last sync'; rerender(); }
   };
   SHEET.post = async function (b) {
     if (!SHEET.cfg) { SHEET.status = 'Connect the sheet first (Settings)'; rerender(); return; }
-    try { SHEET.status = 'Saving to sheet…'; rerender();
-      const r = await fetch(SHEET.cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token: SHEET.cfg.token }, b)) });
-      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); setRows(j.rows);
-      if (b.action === 'add' && b.ticker && b.ticker !== 'UNLISTED') setTimeout(SHEET.load, 6000); // pick up GOOGLEFINANCE price
-    } catch (e) { SHEET.status = 'Could not save: ' + e.message; rerender(); }
+    enqueue(b); setRows(SHEET.rows); await SHEET.flush();
   };
+  let sent = 0, flushing = null;
+  function enqueue(b) { // a newer change of the same kind for the same share replaces the older one
+    const same = (x) => nameKey(x.company) === nameKey(b.company);
+    SHEET.queue = SHEET.queue.filter((x) => !(same(x) && x !== SHEET.sending && (b.action === 'remove' || x.action === b.action)));
+    SHEET.queue.push(b); keepQ();
+  }
+  // Sends the waiting changes one by one, in order. Sending one twice is harmless: every action sets a value.
+  SHEET.flush = function () { return flushing || (flushing = (async () => {
+    let added = false, note = '';
+    try {
+      while (SHEET.cfg && SHEET.queue.length) {
+        const b = SHEET.sending = SHEET.queue[0]; SHEET.status = 'Saving to sheet…'; rerender();
+        const x = new AbortController(), to = setTimeout(() => x.abort(), 30000); let j;
+        try { const r = await fetch(SHEET.cfg.url, { method: 'POST', signal: x.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ token: SHEET.cfg.token }, b)) }); j = await r.json(); } finally { clearTimeout(to); }
+        const no = !j.ok && /not found|price is live|unknown action/i.test(j.error || '');
+        if (!j.ok && !no) throw new Error(j.error || 'error');
+        sent++; SHEET.queue = SHEET.queue.filter((q) => q !== b); keepQ();
+        if (no) note = 'Could not save ' + b.company + ': ' + (/not found/i.test(j.error) ? 'it is no longer in the sheet' : j.error);
+        else { if (b.action === 'add' && b.ticker && b.ticker !== 'UNLISTED') added = true; setRows(j.rows); }
+      }
+      if (added) setTimeout(SHEET.load, 6000); // pick up GOOGLEFINANCE price
+      if (note) { SHEET.status = note; rerender(); }
+    } catch (e) { SHEET.status = waitText(); rerender(); }
+    finally { SHEET.sending = null; flushing = null; }
+  })()); };
+  window.addEventListener('online', () => { if (SHEET.queue.length) SHEET.load(); });
   SHEET.setQty = function (company, n, raw) {
     SHEET.draft[company] = raw; const row = SHEET.rows.find((r) => r.company === company); if (row) row.qty = n; rerender();
     clearTimeout(SHEET.timers[company]);
-    SHEET.timers[company] = setTimeout(() => { delete SHEET.draft[company]; SHEET.post({ action: 'setQty', company, qty: n }); }, 900);
+    if (SHEET.cfg && !window.PREVIEW) enqueue({ action: 'setQty', company, qty: n });
+    SHEET.timers[company] = setTimeout(() => { delete SHEET.draft[company]; if (SHEET.cfg && !window.PREVIEW) SHEET.flush(); else SHEET.post({ action: 'setQty', company, qty: n }); }, 900);
   };
   // ---------- Dividends (listed shares, last 12 months per share) via the sheet script, refreshed every 6 h ----------
   try { const d = JSON.parse(localStorage.getItem('nw_divs') || 'null'); if (d) { SHEET.divs = d.divs; SHEET.divT = d.t; } } catch (e) {}
@@ -175,7 +216,8 @@
   SHEET.setLtp = function (company, n, raw) {   // unlisted shares: manual price
     SHEET.draftL[company] = raw; const row = SHEET.rows.find((r) => r.company === company); if (row) row.ltp = n; rerender();
     clearTimeout(SHEET.timers['L' + company]);
-    SHEET.timers['L' + company] = setTimeout(() => { delete SHEET.draftL[company]; SHEET.post({ action: 'setLtp', company, ltp: n }); }, 900);
+    if (SHEET.cfg && !window.PREVIEW) enqueue({ action: 'setLtp', company, ltp: n });
+    SHEET.timers['L' + company] = setTimeout(() => { delete SHEET.draftL[company]; if (SHEET.cfg && !window.PREVIEW) SHEET.flush(); else SHEET.post({ action: 'setLtp', company, ltp: n }); }, 900);
   };
   setInterval(() => { if (document.visibilityState === 'visible' && !Object.keys(SHEET.draft).length && !Object.keys(SHEET.draftL).length) SHEET.load(); }, 30000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') SHEET.load(); });

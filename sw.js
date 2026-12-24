@@ -1,4 +1,4 @@
-const C = 'nw-v27';
+const C = 'nw-v28';
 const SHELL = ['./', 'index.html', 'app.js', 'dc.js', 'Main.dc.html', 'Pie.dc.html', 'react.production.min.js', 'react-dom.production.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.webp', 'bg.mp4', 'season.js', 'inter.woff2', 'inter-rupee.woff2', 'grotesk.woff2', 'grotesk-rupee.woff2', 'cinzel.woff2', 'figures.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C && k !== 'nw-emi').map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
