@@ -60,11 +60,28 @@
     }
   }
 
+  // Privacy mode (window.NXPRIV): amounts never reach the page. A stand-in of fixed length is drawn blurred, so neither digits nor size can be read.
+  const CUR = '(?:₹|\\$|€|£|\\b(?:AED|QAR|SAR|SGD|MYR|HKD|JPY|CAD|AUD|CHF|SEK|DKK|USD|EUR|GBP|INR|OMR|KWD|BHD)\\b)';
+  const SECRET = new RegExp('[-−+]?\\s?' + CUR + '\\s?[-−]?\\d[\\d,.]*(?:\\s?(?:L|Cr|K|M|B|T)\\b)?|[-−+]?\\d[\\d,.]*\\s?(?=(?:' + CUR + '|kg|g|grams?|sovereigns?|units?|shares?|cents?|ac|acres?|sq ?ft)(?![a-z])|\\s×)|(?:•{2,}|x{2,}|\\*{2,})\\s?\\d{2,6}', 'gi');
+  const PRIVATE = { 'g.t': 1, 'd.qtyTxt': 1, 'earned': 1, 'lv.outstanding': 1 };
+  const strip = (v) => String(v).replace(SECRET, ' hidden ').replace(/\s+/g, ' ').trim();
+  const veil = (k) => h('span', { key: k, className: 'nxp', role: 'img', 'aria-label': 'hidden' }, '₹8,88,888');
+  function hideIn(text, key, inSvg) {
+    SECRET.lastIndex = 0; if (!SECRET.test(text)) return text;
+    if (inSvg) return text.replace(SECRET, '•••');
+    const out = []; let at = 0;
+    text.replace(SECRET, (m, i) => { if (i > at) out.push(text.slice(at, i)); if (/^\s/.test(m)) out.push(' '); out.push(veil(out.length)); if (/\s$/.test(m)) out.push(' '); at = i + m.length; return m; });
+    if (at < text.length) out.push(text.slice(at));
+    return h(React.Fragment, { key }, ...out);
+  }
+
   function conv(node, scope, key, inSvg) {
     if (node.nodeType === 3) {
       const t = node.nodeValue;
       if (!t.trim()) return t.indexOf('\n') >= 0 ? null : t;
-      return t.indexOf('{{') < 0 ? t : t.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); });
+      if (t.indexOf('{{') < 0) return t;
+      const s = t.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : window.NXPRIV && PRIVATE[p.trim()] && /\d/.test(v) ? '₹1' : String(v); });
+      return window.NXPRIV ? hideIn(s, key, inSvg) : s;
     }
     if (node.nodeType !== 1) return null;
     const tag = node.localName;
@@ -94,9 +111,11 @@
       if (n === 'ref') { props.ref = v; continue; }
       if (ATTR[n]) n = ATTR[n];
       else if (svg && n.indexOf('-') > 0 && n.indexOf('aria-') !== 0 && n.indexOf('data-') !== 0) n = camel(n);
+      if (window.NXPRIV && typeof v === 'string' && (n === 'aria-label' || n === 'title')) v = strip(v);
       if (BOOL[n]) v = v === '' || v === true || v === 'true' || (v && v !== 'false');
       props[n] = v;
     }
+    if (window.NXPRIV && /\bnx(fig|val)\b/.test(props.className || '')) props.className += ' nxpb';
     if (name === 'input' || name === 'textarea' || name === 'select') {
       if ('value' in props && !props.onChange) { props.defaultValue = props.value; delete props.value; }
       if ('checked' in props && !props.onChange) { props.defaultChecked = props.checked; delete props.checked; }
