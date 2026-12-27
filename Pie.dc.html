@@ -11,6 +11,7 @@
 <style>body{margin:0}
 .pw{position:relative;width:100%;max-width:300px;aspect-ratio:300/190;animation:pieBob 4s ease-in-out infinite;will-change:transform}
 .pw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pw svg,.pw path{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pf{position:absolute;left:6.667%;width:86.667%;aspect-ratio:1;pointer-events:none}
 .pf.o{top:44.2%;transform:translateY(-50%) scaleY(.5538)}
 .pf.r{top:59%;transform:translateY(-50%) scaleY(.42)}
@@ -32,12 +33,13 @@
 <linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"></stop><stop offset=".5" stop-color="#777" stop-opacity=".25"></stop><stop offset="1" stop-color="#fff" stop-opacity=".7"></stop></linearGradient>
 <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"></stop><stop offset=".16" stop-color="#fff" stop-opacity="0"></stop><stop offset=".3" stop-color="#fff" stop-opacity=".28"></stop><stop offset=".42" stop-color="#000" stop-opacity=".3"></stop><stop offset=".56" stop-color="#fff" stop-opacity=".35"></stop><stop offset=".7" stop-color="#fff" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".4"></stop></linearGradient>
 <linearGradient id="gWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".6"></stop><stop offset=".25" stop-color="#fff" stop-opacity=".22"></stop><stop offset=".45" stop-color="#000" stop-opacity=".15"></stop><stop offset=".7" stop-color="#fff" stop-opacity=".35"></stop><stop offset="1" stop-color="#000" stop-opacity=".6"></stop></linearGradient>
-<filter id="fGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<sc-for list="{{grads}}" as="g"><linearGradient id="{{g.id}}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{g.a}}"></stop><stop offset=".34" stop-color="{{g.b}}"></stop><stop offset=".68" stop-color="{{g.c}}"></stop><stop offset="1" stop-color="{{g.d}}"></stop></linearGradient></sc-for>
 </defs>
 <ellipse cx="150" cy="118" rx="140" ry="62" fill="#000" opacity="{{shadowOp}}"></ellipse>
 <sc-for list="{{side}}" as="s" hint-placeholder-count="8"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{sideOp}}" style="transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
 <path d="M20 84 A130 72 0 0 0 280 84 L280 102 A130 72 0 0 1 20 102 Z" fill="url(#gWall)" pointer-events="none"></path>
-<sc-for list="{{slices}}" as="s" hint-placeholder-count="6"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{topOp}}" stroke="{{s.stroke}}" stroke-width="{{s.sw}}" filter="{{s.flt}}" onClick="{{s.pick}}" style="cursor: pointer; transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<sc-for list="{{halos}}" as="g"><path d="{{g.d}}" fill="none" stroke="{{g.c}}" stroke-width="{{g.w}}" stroke-opacity="{{g.o}}" stroke-linejoin="round" pointer-events="none" style="transform: translate({{g.dx}}px, {{g.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<sc-for list="{{slices}}" as="s" hint-placeholder-count="6"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{topOp}}" stroke="{{s.stroke}}" stroke-width="{{s.sw}}" onPointerDown="{{s.press}}" style="cursor: pointer; touch-action: manipulation; transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gChrome)" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gGloss)" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="62" ry="34" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1" pointer-events="none"></ellipse>
@@ -53,6 +55,17 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"items":{"editor":null},"glass":{"editor":"boolean","default":false},"nolegend":{"editor":"boolean","default":false},"$preview":{"width":360,"height":330}}'>
 class Component extends DCLogic {
+  // Highlights while the finger is still going down; a touch that turns into scrolling is ignored
+  press(i, e) {
+    if (e.button) return;
+    const go = () => { this.off && this.off(); this.setState((s) => ({ sel: s && s.sel === i ? null : i })); };
+    if (e.pointerType === 'mouse') { go(); return; }
+    this.off && this.off();
+    const x = e.clientX, y = e.clientY, move = (m) => { if (Math.hypot(m.clientX - x, m.clientY - y) > 6) this.off(); }, stop = () => this.off(), soon = () => { t = requestAnimationFrame(go); }; let t = requestAnimationFrame(soon);
+    this.off = () => { cancelAnimationFrame(t); this.off = null; window.removeEventListener('pointermove', move); window.removeEventListener('pointercancel', stop); };
+    window.addEventListener('pointermove', move, { passive: true }); window.addEventListener('pointercancel', stop);
+  }
+  componentWillUnmount() { if (this.off) this.off(); }
   renderVals() {
     const items = this.props.items ?? [
       { label: 'Stocks', value: 40, fill: '#3B82F6', dark: '#1E3A8A', swatch: '#3B82F6' },
@@ -65,7 +78,9 @@ class Component extends DCLogic {
     const cx = 150, cy = 84, rx = 130, ry = 72, D = 18;
     const pt = (a, y) => (cx + rx * Math.cos(a)).toFixed(1) + ' ' + (y + ry * Math.sin(a)).toFixed(1);
     let a = -Math.PI / 2;
-    const slices = [], side = [], labels = [];
+    const slices = [], side = [], labels = [], halos = [], grads = [];
+    const uid = this.uid = this.uid || 'pg' + Math.random().toString(36).slice(2, 7);
+    const mix = (hex, to, k) => '#' + [1, 3, 5].map((n) => Math.round(parseInt(hex.slice(n, n + 2), 16) * (1 - k) + to * k).toString(16).padStart(2, '0')).join('');
     items.forEach((it, i) => {
       const sweep = (it.value / total) * Math.PI * 2;
       const a0 = a, a1 = a + sweep, mid = a0 + sweep / 2; a = a1;
@@ -73,9 +88,14 @@ class Component extends DCLogic {
       const path = (y) => 'M' + cx + ' ' + y + ' L' + pt(a0, y) + ' A' + rx + ' ' + ry + ' 0 ' + big + ' 1 ' + pt(a1, y) + ' Z';
       const on = sel === i, off = on ? 16 : 0;
       const dx = (Math.cos(mid) * off).toFixed(1), dy = (Math.sin(mid) * off * 0.6 - (on ? 6 : 0)).toFixed(1);
-      for (let k = D; k > 0; k -= 2) side.push({ d: path(cy + k), fill: it.dark, dx, dy });
+      let wall = ''; for (let k = D; k > 0; k -= 2) wall += path(cy + k);
+      side.push({ d: wall, fill: it.dark, dx, dy });
+      // Solid colours become a jewel-like blend of the same colour
+      const g = it.blend || (/^#[0-9a-f]{6}$/i.test(it.fill) ? [mix(it.fill, 255, .62), mix(it.fill, 255, .2), it.fill, mix(it.fill, 0, .42)] : null);
+      if (g) grads.push({ id: uid + i, a: g[0], b: g[1], c: g[2], d: g[3] });
+      if (on) [[15, .1], [9, .2], [4.5, .4]].forEach((h) => halos.push({ d: path(cy), w: h[0], o: h[1], c: it.blend ? it.blend[1] : /^#/.test(it.fill) ? mix(it.fill, 255, .3) : '#FFE08A', dx, dy }));
       const pick = () => this.setState({ sel: on ? null : i });
-      slices.push({ d: path(cy), fill: it.fill, stroke: on ? '#FFF3B0' : 'rgba(255,255,255,.5)', sw: on ? 2.2 : 0.9, flt: on ? 'url(#fGlow)' : 'none', dx, dy, pick,
+      slices.push({ d: path(cy), fill: g ? 'url(#' + uid + i + ')' : it.fill, stroke: on ? '#FFF3B0' : 'rgba(255,255,255,.5)', sw: on ? 2.2 : 0.9, dx, dy, pick, press: (e) => this.press(i, e),
         on, label: it.label, swatch: it.swatch, chipBorder: on ? '#fff' : 'rgba(255,255,255,.18)', chipBg: on ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.04)' });
       const pct = Math.round(it.value / total * 100);
       if (pct >= 6) labels.push({ x: (cx + rx * 0.62 * Math.cos(mid)).toFixed(1), y: (cy + ry * 0.62 * Math.sin(mid) + 4).toFixed(1), t: pct + '%', dx, dy });
@@ -85,10 +105,10 @@ class Component extends DCLogic {
     return {
       showLegend: !this.props.nolegend,
       legStyle: 'display: flex; gap: 8px; padding: 4px 12px; box-sizing: border-box; max-width: 100%;' + (items.length > 4 ? ' overflow-x: auto; width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 40px' : ' flex-wrap: wrap; justify-content: center'),
-      slices, side, labels, topOp: this.props.glass ? 0.9 : 1, sideOp: this.props.glass ? 0.85 : 1, shadowOp: this.props.glass ? 0.25 : 0.7,
+      slices, side, labels, halos, grads, topOp: this.props.glass ? 0.95 : 1, sideOp: this.props.glass ? 0.97 : 1, shadowOp: this.props.glass ? 0.25 : 0.7,
       selLabel: s ? s.label : 'Tap a slice',
       selSub: s ? fmt(s.value) + ' · ' + Math.round(s.value / total * 100) + '%' : items.length + ' components',
-      selColor: s ? (s.swatch.indexOf('gradient') > -1 ? '#F2CF5B' : s.swatch) : '#fff',
+      selColor: s ? s.tone || (s.swatch.indexOf('gradient') > -1 ? '#F2CF5B' : s.swatch) : '#fff',
       aria: '3D pie chart of ' + items.map((x) => x.label).join(', ')
     };
   }

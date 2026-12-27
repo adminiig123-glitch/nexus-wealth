@@ -91,7 +91,7 @@
     if (tag === 'sc-for') {
       const list = lookup(node.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
       const as = node.getAttribute('as') || 'item';
-      return h(React.Fragment, { key }, list.map((it, i) => h(React.Fragment, { key: i }, kids(node, scope.concat([{ [as]: it, $index: i }]), inSvg))));
+      return h(React.Fragment, { key }, list.map((it, i) => h(React.Fragment, { key: it && it.key || i }, kids(node, scope.concat([{ [as]: it, $index: i }]), inSvg))));
     }
     if (tag === 'dc-import') {
       const props = { key };
