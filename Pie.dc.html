@@ -58,12 +58,14 @@ class Component extends DCLogic {
   // Highlights while the finger is still going down; a touch that turns into scrolling is ignored
   press(i, e) {
     if (e.button) return;
-    const go = () => { this.off && this.off(); this.setState((s) => ({ sel: s && s.sel === i ? null : i })); };
-    if (e.pointerType === 'mouse') { go(); return; }
+    if (e.pointerType === 'mouse') { this.setState((s) => ({ sel: s && s.sel === i ? null : i })); return; }
     this.off && this.off();
-    const x = e.clientX, y = e.clientY, move = (m) => { if (Math.hypot(m.clientX - x, m.clientY - y) > 6) this.off(); }, stop = () => this.off(), soon = () => { t = requestAnimationFrame(go); }; let t = requestAnimationFrame(soon);
-    this.off = () => { cancelAnimationFrame(t); this.off = null; window.removeEventListener('pointermove', move); window.removeEventListener('pointercancel', stop); };
-    window.addEventListener('pointermove', move, { passive: true }); window.addEventListener('pointercancel', stop);
+    const x = e.clientX, y = e.clientY, was = (this.state || {}).sel; let t = 0, lit = false;
+    const light = () => { lit = true; this.setState((s) => ({ sel: s && s.sel === i ? null : i })); }, soon = () => { t = requestAnimationFrame(light); };
+    const undo = () => { this.off(); if (lit) this.setState({ sel: was == null ? null : was }); }, move = (m) => { if (Math.hypot(m.clientX - x, m.clientY - y) > 10) undo(); }, up = () => { this.off(); if (!lit) light(); };
+    t = requestAnimationFrame(soon);
+    this.off = () => { cancelAnimationFrame(t); this.off = null; window.removeEventListener('pointermove', move); window.removeEventListener('pointercancel', undo); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move, { passive: true }); window.addEventListener('pointercancel', undo); window.addEventListener('pointerup', up);
   }
   componentWillUnmount() { if (this.off) this.off(); }
   renderVals() {

@@ -64,8 +64,9 @@
   const CUR = '(?:₹|\\$|€|£|\\b(?:AED|QAR|SAR|SGD|MYR|HKD|JPY|CAD|AUD|CHF|SEK|DKK|USD|EUR|GBP|INR|OMR|KWD|BHD)\\b)';
   const SECRET = new RegExp('[-−+]?\\s?' + CUR + '\\s?[-−]?\\d[\\d,.]*(?:\\s?(?:L|Cr|K|M|B|T)\\b)?|[-−+]?\\d[\\d,.]*\\s?(?=(?:' + CUR + '|kg|g|grams?|sovereigns?|units?|shares?|cents?|ac|acres?|sq ?ft)(?![a-z])|\\s×)|(?:•{2,}|x{2,}|\\*{2,})\\s?\\d{2,6}', 'gi');
   const PRIVATE = { 'g.t': 1, 'd.qtyTxt': 1, 'earned': 1, 'lv.outstanding': 1 };
+  const NAMES = { 'g.name': 'Gold item' }; // names hidden with the amounts
   const strip = (v) => String(v).replace(SECRET, ' hidden ').replace(/\s+/g, ' ').trim();
-  const veil = (k) => h('span', { key: k, className: 'nxp', role: 'img', 'aria-label': 'hidden' }, '₹8,88,888');
+  const veil = (k, t) => h('span', { key: k, className: 'nxp', role: 'img', 'aria-label': 'hidden' }, t || '₹8,88,888');
   function hideIn(text, key, inSvg) {
     SECRET.lastIndex = 0; if (!SECRET.test(text)) return text;
     if (inSvg) return text.replace(SECRET, '•••');
@@ -80,6 +81,7 @@
       const t = node.nodeValue;
       if (!t.trim()) return t.indexOf('\n') >= 0 ? null : t;
       if (t.indexOf('{{') < 0) return t;
+      const nm = window.NXPRIV && NAMES[t.replace(/[{}\s]/g, '')]; if (nm) return veil(key, nm);
       const s = t.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : window.NXPRIV && PRIVATE[p.trim()] && /\d/.test(v) ? '₹1' : String(v); });
       return window.NXPRIV ? hideIn(s, key, inSvg) : s;
     }
@@ -120,6 +122,7 @@
       if ('value' in props && !props.onChange) { props.defaultValue = props.value; delete props.value; }
       if ('checked' in props && !props.onChange) { props.defaultChecked = props.checked; delete props.checked; }
       if ('value' in props && props.value == null) props.value = '';
+      if (props['data-opts']) { const L = props['data-opts']; delete props['data-opts']; delete props.key; return h(name, Object.assign({ key }, props), L.map((o) => h('option', { key: o[0], value: o[0] }, o[1]))); }
       if ('data-ask' in props) { const lock = props['data-lock']; delete props['data-ask']; delete props['data-lock']; delete props.key; return h(AskInput, { key, tag: name, p: props, lock, children: name === 'select' ? kids(node, scope, svg) : null }); }
       // "50,000" would otherwise be read as 50
       if (NUM[props.inputMode] && props.onChange) { const fn = props.onChange; props.onChange = (e) => fn({ target: { value: e.target.value.replace(/,/g, '') } }); }

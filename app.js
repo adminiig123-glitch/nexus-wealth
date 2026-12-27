@@ -265,7 +265,7 @@
   // Show the first screen in one go, once its fonts, logo and the first video frame are ready (at most 1.8 s)
   async function reveal() {
     const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), font = (f) => document.fonts.load(f, 'NEXUS').catch(() => {});
-    const first = async () => { let v; while (!(v = document.querySelector('#root video'))) await wait(20);
+    const first = async () => { let v; while (!(v = (document.querySelector('#root canvas') || {}).nxVideo)) await wait(20);
       const logo = document.querySelector('#root img'); await Promise.all([font("700 31px Cinzel"), font('500 14px Inter'), document.fonts.load('700 38px Figures', '₹1').catch(() => {}), font("700 16px 'Space Grotesk'"), logo && logo.decode ? logo.decode().catch(() => {}) : null,
         v.readyState >= 2 ? null : new Promise((ok) => { v.addEventListener('loadeddata', ok, { once: true }); v.addEventListener('error', ok, { once: true }); })]); await wait(40); };
     await Promise.race([first(), wait(1800)]); $('root').classList.add('on');
