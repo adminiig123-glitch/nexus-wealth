@@ -99,6 +99,7 @@
       const props = { key };
       for (const a of node.attributes) { if (a.name === 'name' || a.name.indexOf('hint-') === 0) continue; props[camel(a.name)] = attrVal(a.value, scope); }
       const C = REG[node.getAttribute('name')];
+      if (C && props.later) { delete props.later; delete props.key; return h(Later, { key, make: () => h(C, props) }); }
       return C ? h(C, props) : null;
     }
     const svg = inSvg || tag === 'svg';
@@ -129,6 +130,14 @@
     }
     if (name === 'input' || name === 'img' || name === 'br' || name === 'hr' || name === 'meta' || name === 'link') return h(name, props);
     return h(name, props, ...kids(node, scope, svg));
+  }
+  // Draws a heavy part just after the page's first frame. Its height from last time is kept free, so nothing moves
+  let tall = 0;
+  class Later extends React.Component {
+    constructor(p) { super(p); this.state = { on: false }; this.at = (e) => { if (e) this.box = e.parentNode; }; }
+    componentDidMount() { this.r = requestAnimationFrame(() => { const c = new MessageChannel(); c.port1.onmessage = () => { if (!this.gone) this.setState({ on: true }); }; c.port2.postMessage(0); }); }
+    componentWillUnmount() { this.gone = true; cancelAnimationFrame(this.r); if (this.state.on && this.box) tall = this.box.offsetHeight; }
+    render() { return this.state.on ? this.props.make() : h('div', { ref: this.at, style: { height: tall || 290 } }); }
   }
   function kids(node, scope, inSvg) {
     const out = []; let i = 0;
