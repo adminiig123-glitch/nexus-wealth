@@ -1,6 +1,9 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const rerender = () => { if (window.__app) window.__app.forceUpdate(); };
+  // Sheet answers that arrive during the Access Granted animation are drawn when it ends, so it never stutters
+  const rerender = () => { const a = window.__app; if (a && !(a.state && a.state.unl)) a.forceUpdate(); };
+  // Android app: the phone's navigation bar stays hidden on the fingerprint screen
+  window.BARS = (on) => { try { if (window.NexusNative && NexusNative.bars) NexusNative.bars(!!on); } catch (e) {} };
 
   // ---------- Backup of everything typed in the app ----------
   // nw_state (this phone's browser storage) is the working copy. Every change is also written to a second store on the
@@ -69,7 +72,7 @@
     const sheetLine = () => window.PREVIEW ? 'Off in this preview' : !SHEET.cfg ? 'No Google Sheet is linked' : V.sheet === 'old' ? 'Waiting: the script in your Google Sheet needs its backup update' : V.sheet === 'fail' ? 'Could not reach the sheet, trying again shortly' + (V.sheetAt ? '. Last saved ' + when(V.sheetAt) : '') : V.sheetAt ? 'Saved ' + when(V.sheetAt) : 'Saving shortly';
     let box = null;
     async function use(d, at) { if (last) await put('before-restore', V.phoneAt, last); const now = Date.now(); adopt(d, now); native('backup', JSON.stringify({ at: now, d })); await put('latest', now, d); localStorage.removeItem('nw_fresh'); localStorage.removeItem('nw_bk_last'); V.save = () => {}; location.reload(); }
-    const confirmUse = (row, x, label) => { row.replaceChildren(el('span', '', 'Replace the values on this phone with this copy?'), btn('Replace', () => use(x.d, x.at)), btn('Cancel', paint, 'ghost')); };
+    const confirmUse = (row, x) => { row.replaceChildren(el('span', '', 'Replace the values on this phone with this copy?'), btn('Replace', () => use(x.d, x.at)), btn('Cancel', paint, 'ghost')); };
     const line = (x, label) => { const w = el('div', 'nxvrow'); w.append(el('span', '', label), btn('Restore', () => confirmUse(w, x), 'ghost')); return w; };
     async function paint() { if (!box) return; const list = (await all()).filter((x) => x.k !== 'damaged' && x.k !== 'latest').sort((x, y) => y.at - x.at); if (!box) return;
       const c = el('div', 'nxvin'), h = el('h2', '', 'Backup'); c.append(h, el('p', '', 'Everything you type is saved by itself. App updates never change it.'));
@@ -226,10 +229,10 @@
   try { window.FX = JSON.parse(localStorage.getItem('nw_fx') || 'null') || undefined; } catch (e) {}
   // Rates come from the sheet (Main Sheet, columns H = currency, I = INR per unit) via SHEET.load
 
-
   // ---------- EMI reminders: schedule copy for the service worker (best effort background notifications) ----------
   let emiT = null;
-  window.saveEmi = function (liabs) {
+  if (window.NexusNative) caches.delete('nw-emi').catch(() => {}); // only the website can show these reminders
+  else window.saveEmi = function (liabs) {
     clearTimeout(emiT); emiT = setTimeout(async () => {
       try {
         const items = (liabs || []).filter((l) => l.kind === 'monthly').map((l) => ({ id: l.id, name: l.name, emi: l.emi, mode: l.mode, start: l.start, tenure: l.tenure, payDay: l.payDay, created: l.created, done: (l.history || []).map((h) => h.key) }));
@@ -271,7 +274,7 @@
     await Promise.race([first(), wait(1800)]); $('root').classList.add('on');
   }
   async function start() {
-    $('setup').style.display = 'none';
+    $('setup').style.display = 'none'; window.BARS(false);
     await VAULT.boot();
     const [main, pie] = await Promise.all([fetch('Main.dc.html').then((r) => r.text()), fetch('Pie.dc.html').then((r) => r.text())]);
     DC.define('Pie', pie); const Main = DC.define('Main', main);
@@ -279,7 +282,6 @@
     reveal();
     SHEET.load();
   }
-  window.openSetup = function () { $('setup').style.display = 'block'; $('root').style.display = 'none'; };
   $('save').onclick = async () => {
     const url = $('u').value.trim(), token = $('t').value.trim(); $('err').textContent = 'Checking…';
     try { const j = await (await fetch(url + '?token=' + encodeURIComponent(token))).json(); if (!j.ok) throw new Error(j.error);
@@ -287,6 +289,6 @@
     } catch (e) { $('err').textContent = 'Could not connect: check the link and token.'; }
   };
   $('skip').onclick = () => { localStorage.setItem('nw_skip', '1'); start(); };
-  if (SHEET.cfg || localStorage.getItem('nw_skip')) start(); else $('setup').style.display = 'block';
+  if (SHEET.cfg || localStorage.getItem('nw_skip')) start(); else { $('setup').style.display = 'block'; window.BARS(true); }
   if (!window.NexusNative && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

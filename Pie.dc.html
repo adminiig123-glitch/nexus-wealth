@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>3D pie</title>
-<script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -47,7 +46,6 @@
 <linearGradient id="{{g.w}}" gradientUnits="userSpaceOnUse" x1="{{g.x1}}" y1="0" x2="{{g.x2}}" y2="0"><stop offset="0" stop-color="{{g.w1}}"></stop><stop offset=".3" stop-color="{{g.w2}}"></stop><stop offset=".42" stop-color="{{g.w3}}"></stop><stop offset=".56" stop-color="{{g.w2}}"></stop><stop offset="1" stop-color="{{g.w1}}"></stop></linearGradient>
 <linearGradient id="{{g.n}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset=".5" stop-color="{{g.n1}}"></stop><stop offset="1" stop-color="{{g.n2}}"></stop></linearGradient>
 <linearGradient id="{{g.r}}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="{{g.n1}}" stop-opacity="0"></stop><stop offset="1" stop-color="{{g.n1}}" stop-opacity=".55"></stop></linearGradient></sc-for>
-<radialGradient id="duF"><stop offset=".45" stop-color="#000" stop-opacity=".75"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient>
 </defs>
 <sc-for list="{{duo.parts}}" as="s"><g class="mv" style="transform: translate({{s.dx}}px, {{s.dy}}px); filter: {{s.op}}"><g class="{{s.cls}}">
 <path d="{{s.shadow}}" fill="#000" fill-opacity="{{s.so}}" pointer-events="none"></path>
@@ -74,18 +72,18 @@
 <sc-for list="{{grads}}" as="g"><linearGradient id="{{g.id}}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{g.a}}"></stop><stop offset=".34" stop-color="{{g.b}}"></stop><stop offset=".68" stop-color="{{g.c}}"></stop><stop offset="1" stop-color="{{g.d}}"></stop></linearGradient></sc-for>
 </defs>
 <ellipse cx="150" cy="118" rx="140" ry="62" fill="#000" opacity="{{shadowOp}}"></ellipse>
-<sc-for list="{{side}}" as="s" hint-placeholder-count="8"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{sideOp}}" style="transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<sc-for list="{{side}}" as="s"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{sideOp}}" style="transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
 <path d="M20 84 A130 72 0 0 0 280 84 L280 102 A130 72 0 0 1 20 102 Z" fill="url(#gWall)" pointer-events="none"></path>
 <sc-for list="{{halos}}" as="g"><path d="{{g.d}}" fill="none" stroke="{{g.c}}" stroke-width="{{g.w}}" stroke-opacity="{{g.o}}" stroke-linejoin="round" pointer-events="none" style="transform: translate({{g.dx}}px, {{g.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
-<sc-for list="{{slices}}" as="s" hint-placeholder-count="6"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{topOp}}" stroke="{{s.stroke}}" stroke-width="{{s.sw}}" onPointerDown="{{s.press}}" style="cursor: pointer; touch-action: manipulation; transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
+<sc-for list="{{slices}}" as="s"><path d="{{s.d}}" fill="{{s.fill}}" fill-opacity="{{topOp}}" stroke="{{s.stroke}}" stroke-width="{{s.sw}}" onPointerDown="{{s.press}}" style="cursor: pointer; touch-action: manipulation; transform: translate({{s.dx}}px, {{s.dy}}px); transition: transform .35s cubic-bezier(.3,1.6,.5,1)"></path></sc-for>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gChrome)" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="url(#gGloss)" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="62" ry="34" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="none" stroke="url(#gRim)" stroke-width="1.5" pointer-events="none"></ellipse>
-<sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><text x="{{l.x}}" y="{{l.y}}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none" style="transform: translate({{l.dx}}px, {{l.dy}}px); transition: transform .35s">{{l.t}}</text></sc-for>
+<sc-for list="{{labels}}" as="l"><text x="{{l.x}}" y="{{l.y}}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none" style="transform: translate({{l.dx}}px, {{l.dy}}px); transition: transform .35s">{{l.t}}</text></sc-for>
 </svg><div class="pf o" aria-hidden="true"><i></i></div></div></sc-if>
-<sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}"><div class="scr" style="{{legStyle}}">
-<sc-for list="{{slices}}" as="s" hint-placeholder-count="6">
+<sc-if value="{{showLegend}}"><div class="scr" style="{{legStyle}}">
+<sc-for list="{{slices}}" as="s">
 <button class="nxchip" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; white-space: nowrap; border-radius: 999px; border: 1px solid {{s.chipBorder}}; background: {{s.chipBg}}; color: #fff; font: 600 12px Inter, sans-serif; cursor: pointer; transition: all .25s"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{s.swatch}}"></span>{{s.label}}</button>
 </sc-for>
 </div></sc-if>
@@ -161,9 +159,9 @@ class Component extends DCLogic {
       let wall = ''; for (let k = D; k > 0; k -= 2) wall += path(cy + k);
       side.push({ d: wall, fill: it.dark, dx, dy });
       // Solid colours become a jewel-like blend of the same colour
-      const g = it.blend || (/^#[0-9a-f]{6}$/i.test(it.fill) ? [mix(it.fill, 255, .62), mix(it.fill, 255, .2), it.fill, mix(it.fill, 0, .42)] : null);
+      const g = /^#[0-9a-f]{6}$/i.test(it.fill) ? [mix(it.fill, 255, .62), mix(it.fill, 255, .2), it.fill, mix(it.fill, 0, .42)] : null;
       if (g) grads.push({ id: uid + i, a: g[0], b: g[1], c: g[2], d: g[3] });
-      if (on) [[15, .1], [9, .2], [4.5, .4]].forEach((h) => halos.push({ d: path(cy), w: h[0], o: h[1], c: it.blend ? it.blend[1] : /^#/.test(it.fill) ? mix(it.fill, 255, .3) : '#FFE08A', dx, dy }));
+      if (on) [[15, .1], [9, .2], [4.5, .4]].forEach((h) => halos.push({ d: path(cy), w: h[0], o: h[1], c: /^#/.test(it.fill) ? mix(it.fill, 255, .3) : '#FFE08A', dx, dy }));
       const pick = () => this.setState({ sel: on ? null : i });
       slices.push({ d: path(cy), fill: g ? 'url(#' + uid + i + ')' : it.fill, stroke: on ? '#FFF3B0' : 'rgba(255,255,255,.5)', sw: on ? 2.2 : 0.9, dx, dy, pick, press: (e) => this.press(i, e),
         on, label: it.label, swatch: it.swatch, chipBorder: on ? '#fff' : 'rgba(255,255,255,.18)', chipBg: on ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.04)' });
