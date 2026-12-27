@@ -99,8 +99,8 @@
       if (box) done(false); cur = o; from = document.activeElement;
       box = el('div'); box.id = 'nxAsk'; box.tabIndex = -1; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'nxAskT');
       const c = el('div', 'nxaskin'), h = el('h2', '', o.title); h.id = 'nxAskT'; c.append(h);
-      const list = el('dl'); (o.rows || []).forEach((r) => { const w = el('div'), v = el('dd'); if (r[2] != null) { v.append(el('s', '', r[2]), el('span', 'nxarr', ' to ')); } v.append(el('b', '', r[1])); w.append(el('dt', '', r[0]), v); list.append(w); }); c.append(list);
-      const b = el('div', 'nxaskb'), no = el('button', 'ghost', o.bad ? 'OK' : 'Cancel'), yes = el('button', '', 'Confirm'); no.type = yes.type = 'button'; no.onclick = () => done(false); yes.onclick = () => done(true);
+      const list = el('dl'); (o.rows || []).forEach((r) => { const w = el('div'), v = el('dd'); if (r[2] != null) { v.append(el('s', '', r[2]), el('span', 'nxarr', ' to ')); } v.append(el('b', '', r[1])); w.append(el('dt', '', r[0]), v); list.append(w); }); c.append(list); if (o.note) { const n = el('p', '', o.note); n.style.cssText = 'margin:0 0 18px;font-size:13px;line-height:1.5;color:#b8b8b8'; c.append(n); }
+      const b = el('div', 'nxaskb'), no = el('button', 'ghost', o.bad ? 'OK' : o.noT || 'Cancel'), yes = el('button', '', o.yesT || 'Confirm'); no.type = yes.type = 'button'; no.onclick = () => done(false); yes.onclick = () => done(true);
       b.append(no); if (!o.bad) b.append(yes); c.append(b); box.append(c); document.body.append(box); window.addEventListener('keydown', key, true); $('root').inert = true; (o.bad ? no : yes).focus({ preventScroll: true }); setTimeout(rerender);
     };
     ask.isOpen = () => !!box; ask.close = () => done(false); return ask;
