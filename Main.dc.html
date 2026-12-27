@@ -305,7 +305,7 @@ button,a,input,select{font-family:Inter,sans-serif}
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: orbit 14s linear reverse infinite"><div style="position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: #93C5FD; box-shadow: 0 0 12px 4px rgba(59,130,246,.8)"></div></div>
 <div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: shimmer 6s ease-in-out infinite"></div>
 <div style="position: relative; display: flex; align-items: center; padding: 2px 12px"><span style="flex: 1; font-size: 13px; font-weight: 600; color: #FFF3B0">Assets vs liabilities</span><span style="font-size: 12px; color: {{debtCol}}">{{debtTxt}}</span></div>
-<div style="position: relative"><dc-import name="Pie" items="{{splitPie}}" glass="{{ true }}" hint-size="100%,300px"></dc-import></div>
+<div style="position: relative"><dc-import name="Pie" items="{{splitPie}}" duo="{{ true }}" hint-size="100%,300px"></dc-import></div>
 </div>
 </div>
 </sc-if>
@@ -1485,8 +1485,8 @@ class Component extends DCLogic {
       sparksB: [12, 34, 55, 74, 90].map((x, i) => ({ x, s: 2 + (i % 2), t: 3 + (i % 3), d: i * 0.8 })),
       sparksR: [20, 40, 62, 80, 94].map((x, i) => ({ x, s: 2 + (i % 2), t: 3.5 + (i % 3), d: i * 0.9 + 0.4 })),
       spark: sp.map((v, i) => ({ h: Math.round((v - spMn) / ((spMx - spMn) || 1) * 85 + 15), d: i * 40 })),
-      splitPie: [Object.assign(P('Assets', assetTotal, '#0EA5E9', 'linear-gradient(135deg,#8CFFE9,#0EA5E9 50%,#4338CA)'), { blend: ['#B4FFF0', '#22D3EE', '#2563EB', '#5B21B6'], dark: '#1E1B7A', tone: '#67E8F9' }),
-        Object.assign(P('Liabilities', liabTotal, '#F43F5E', 'linear-gradient(135deg,#FFD08A,#FB5A6B 50%,#BE185D)'), { blend: ['#FFE0A3', '#FF8A5B', '#F43F5E', '#A21660'], dark: '#7A123F', tone: '#FF9AA8' })], assetPct: Math.round(assetTotal / ((assetTotal + liabTotal) || 1) * 100) + '%', liabPct: Math.round(liabTotal / ((assetTotal + liabTotal) || 1) * 100) + '%', debtTxt: 'Debt ratio ' + Math.round(liabTotal / (assetTotal || 1) * 100) + '%', debtCol: liabTotal / (assetTotal || 1) <= 0.3 ? '#4ADE80' : liabTotal / (assetTotal || 1) <= 0.5 ? '#FBBF24' : '#F87171',
+      splitPie: [Object.assign(P('Assets', assetTotal, '#1023E0', 'linear-gradient(135deg,#8FA6FF,#1023E0 55%,#0713A0)'), { tone: '#A9BAFF' }),
+        Object.assign(P('Liabilities', liabTotal, '#A30509', 'linear-gradient(135deg,#F06A6A,#A30509 55%,#640004)'), { tone: '#FF9A9A' })], assetPct: Math.round(assetTotal / ((assetTotal + liabTotal) || 1) * 100) + '%', liabPct: Math.round(liabTotal / ((assetTotal + liabTotal) || 1) * 100) + '%', debtTxt: 'Debt ratio ' + Math.round(liabTotal / (assetTotal || 1) * 100) + '%', debtCol: liabTotal / (assetTotal || 1) <= 0.3 ? '#4ADE80' : liabTotal / (assetTotal || 1) <= 0.5 ? '#FBBF24' : '#F87171',
       assetPie: aRaw.map((x) => P(x[0], x[1], x[2], x[3])), assets,
       stockPie: stockPieRaw.sort((a, b) => b[1] - a[1]).map((s, i) => P(s[0], s[1], blues[i % 8])), stockGroups,
       capPie: anCap, sectorPie: anSec, fund: anFund, anStatus: (window.SHEET && window.SHEET.statStatus) || 'Yahoo Finance data loads from your sheet script', anRefresh: () => { if (window.SHEET && window.SHEET.loadStats) { window.SHEET.loadStats(true); toast('Refreshing Yahoo Finance data…'); } },

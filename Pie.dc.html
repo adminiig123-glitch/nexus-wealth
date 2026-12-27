@@ -18,6 +18,18 @@
 .pf i{position:absolute;inset:0;border-radius:50%;will-change:transform}
 .pf.o i{background:conic-gradient(transparent 0 8%,#FFF3B0 19%,transparent 19.5% 58%,#93C5FD 66%,transparent 66.5%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 3.4s linear infinite}
 .pf.r i{border:1.5px solid rgba(242,207,91,.55);box-sizing:border-box;animation:ripple 3s ease-out infinite}
+/* Two slabs pulled apart, with standing numbers (Assets vs liabilities) */
+.du{position:relative;width:100%;max-width:340px;aspect-ratio:320/206;animation:pieBob 5s ease-in-out infinite;will-change:transform}
+.du svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.du svg,.du path{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.du .mv{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.du .sL{animation:duL 1s cubic-bezier(.2,1.25,.4,1) .15s both}.du .sR{animation:duR 1s cubic-bezier(.2,1.25,.4,1) .15s both}
+@keyframes duL{from{transform:translateX(17px)}}@keyframes duR{from{transform:translateX(-24px)}}
+.du .nu{animation:duN .7s cubic-bezier(.2,1.5,.4,1) .75s both}@keyframes duN{from{opacity:0;transform:translateY(-34px)}}
+.du .gl{position:absolute;border-radius:50%;pointer-events:none;animation:duG 3.6s ease-in-out infinite;will-change:opacity}@keyframes duG{0%,100%{opacity:.45}50%{opacity:1}}
+.du .sw{position:absolute;inset:0;pointer-events:none;animation:nxVeil .5s ease 1.2s both}
+.du .sw i{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:duS 4.4s ease-in-out 1.2s infinite both;will-change:transform}@keyframes duS{0%{transform:translateX(-170%) skewX(-18deg)}55%,100%{transform:translateX(400%) skewX(-18deg)}}
+.du .sp{position:absolute;border-radius:50%;pointer-events:none;animation:floatUp 4s linear infinite both}
 </style>
 </helmet>
 <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: Inter, sans-serif; color: #fff; background: transparent">
@@ -25,7 +37,33 @@
 <div style="font-size: 15px; font-weight: 700; color: {{selColor}}; transition: color .3s">{{selLabel}}</div>
 <div style="font-size: 12px; color: #b5b5b5">{{selSub}}</div>
 </div>
-<div class="pw"><div class="pf r" aria-hidden="true"><i></i><i style="animation-delay: 1.5s"></i></div><svg viewBox="0 0 300 190" role="img" aria-label="{{aria}}">
+<sc-if value="{{isDuo}}"><div class="du">
+<div class="gl" aria-hidden="true" style="left: -4%; top: 34%; width: 66%; height: 72%; background: radial-gradient(closest-side, rgba(37,70,255,.5), transparent)"></div>
+<div class="gl" aria-hidden="true" style="left: 48%; top: 38%; width: 54%; height: 66%; background: radial-gradient(closest-side, rgba(190,10,20,.5), transparent); animation-delay: -1.8s"></div>
+<svg viewBox="0 0 320 206" role="img" aria-label="{{aria}}">
+<defs>
+<sc-for list="{{duo.defs}}" as="g">
+<linearGradient id="{{g.t}}" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="270" y2="165"><stop offset="0" stop-color="{{g.c1}}"></stop><stop offset=".45" stop-color="{{g.c2}}"></stop><stop offset="1" stop-color="{{g.c3}}"></stop></linearGradient>
+<linearGradient id="{{g.w}}" gradientUnits="userSpaceOnUse" x1="{{g.x1}}" y1="0" x2="{{g.x2}}" y2="0"><stop offset="0" stop-color="{{g.w1}}"></stop><stop offset=".3" stop-color="{{g.w2}}"></stop><stop offset=".42" stop-color="{{g.w3}}"></stop><stop offset=".56" stop-color="{{g.w2}}"></stop><stop offset="1" stop-color="{{g.w1}}"></stop></linearGradient>
+<linearGradient id="{{g.n}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset=".5" stop-color="{{g.n1}}"></stop><stop offset="1" stop-color="{{g.n2}}"></stop></linearGradient>
+<linearGradient id="{{g.r}}" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="{{g.n1}}" stop-opacity="0"></stop><stop offset="1" stop-color="{{g.n1}}" stop-opacity=".55"></stop></linearGradient></sc-for>
+<radialGradient id="duF"><stop offset=".45" stop-color="#000" stop-opacity=".75"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop></radialGradient>
+</defs>
+<sc-for list="{{duo.parts}}" as="s"><g class="mv" style="transform: translate({{s.dx}}px, {{s.dy}}px); filter: {{s.op}}"><g class="{{s.cls}}">
+<path d="{{s.shadow}}" fill="#000" fill-opacity="{{s.so}}" pointer-events="none"></path>
+<path d="{{s.halo}}" fill="none" stroke="{{s.hc}}" stroke-width="14" stroke-opacity=".28" stroke-linejoin="round" pointer-events="none"></path>
+<path d="{{s.faces}}" fill="{{s.face}}" onPointerDown="{{s.press}}"></path><path d="{{s.wall}}" fill="{{s.wfill}}" onPointerDown="{{s.press}}" style="cursor: pointer; touch-action: manipulation"></path>
+<path d="{{s.top}}" fill="{{s.fill}}" onPointerDown="{{s.press}}" style="cursor: pointer; touch-action: manipulation"></path>
+<path d="{{s.edge}}" fill="none" stroke="{{s.ec}}" stroke-width="1.3" stroke-opacity=".85" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"></path></g></g></sc-for>
+<sc-for list="{{duo.nums}}" as="n"><g class="mv" pointer-events="none" style="transform: translate({{n.dx}}px, {{n.dy}}px); filter: {{n.op}}"><g class="{{n.cls}}"><g class="nu" font-family="Inter, sans-serif" font-weight="800" text-anchor="middle" font-size="{{n.fs}}">
+<text transform="{{n.sh}}" fill="#000" fill-opacity=".38">{{n.t}}</text><text transform="{{n.rf}}" fill="{{n.rfill}}">{{n.t}}</text>
+<sc-for list="{{n.ex}}" as="e"><text x="{{e.x}}" y="{{e.y}}" fill="{{n.side}}" stroke="{{n.side}}" stroke-width=".8">{{n.t}}</text></sc-for>
+<text x="{{n.x}}" y="{{n.y}}" fill="{{n.fill}}" stroke="#fff" stroke-opacity=".55" stroke-width=".7" paint-order="stroke">{{n.t}}</text></g></g></g></sc-for>
+</svg>
+<sc-for list="{{duo.clips}}" as="c"><div class="sw" aria-hidden="true" style="clip-path: {{c.p}}"><i></i></div></sc-for>
+<sc-for list="{{duo.sparks}}" as="p"><span class="sp" aria-hidden="true" style="left: {{p.x}}%; bottom: {{p.b}}%; width: {{p.s}}px; height: {{p.s}}px; background: {{p.c}}; animation-duration: {{p.t}}s; animation-delay: {{p.d}}s"></span></sc-for>
+</div></sc-if>
+<sc-if value="{{isPie}}"><div class="pw"><div class="pf r" aria-hidden="true"><i></i><i style="animation-delay: 1.5s"></i></div><svg viewBox="0 0 300 190" role="img" aria-label="{{aria}}">
 <defs>
 <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"></stop><stop offset=".3" stop-color="#E8B923"></stop><stop offset=".55" stop-color="#A8770A"></stop><stop offset=".8" stop-color="#F2CF5B"></stop><stop offset="1" stop-color="#B8860B"></stop></linearGradient>
 <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#C9CED6"></stop><stop offset=".6" stop-color="#7D848F"></stop><stop offset="1" stop-color="#E6E9EE"></stop></linearGradient>
@@ -45,7 +83,7 @@
 <ellipse cx="150" cy="84" rx="62" ry="34" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1" pointer-events="none"></ellipse>
 <ellipse cx="150" cy="84" rx="130" ry="72" fill="none" stroke="url(#gRim)" stroke-width="1.5" pointer-events="none"></ellipse>
 <sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><text x="{{l.x}}" y="{{l.y}}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke" pointer-events="none" style="transform: translate({{l.dx}}px, {{l.dy}}px); transition: transform .35s">{{l.t}}</text></sc-for>
-</svg><div class="pf o" aria-hidden="true"><i></i></div></div>
+</svg><div class="pf o" aria-hidden="true"><i></i></div></div></sc-if>
 <sc-if value="{{showLegend}}" hint-placeholder-val="{{ true }}"><div class="scr" style="{{legStyle}}">
 <sc-for list="{{slices}}" as="s" hint-placeholder-count="6">
 <button class="nxchip" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display: flex; align-items: center; gap: 6px; padding: 5px 12px; white-space: nowrap; border-radius: 999px; border: 1px solid {{s.chipBorder}}; background: {{s.chipBg}}; color: #fff; font: 600 12px Inter, sans-serif; cursor: pointer; transition: all .25s"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{s.swatch}}"></span>{{s.label}}</button>
@@ -53,7 +91,7 @@
 </div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"items":{"editor":null},"glass":{"editor":"boolean","default":false},"nolegend":{"editor":"boolean","default":false},"$preview":{"width":360,"height":330}}'>
+<script type="text/x-dc" data-dc-script data-props='{"items":{"editor":null},"glass":{"editor":"boolean","default":false},"duo":{"editor":"boolean","default":false},"nolegend":{"editor":"boolean","default":false},"$preview":{"width":360,"height":330}}'>
 class Component extends DCLogic {
   // Highlights while the finger is still going down; a touch that turns into scrolling is ignored
   press(i, e) {
@@ -66,6 +104,36 @@ class Component extends DCLogic {
     t = requestAnimationFrame(soon);
     this.off = () => { cancelAnimationFrame(t); this.off = null; window.removeEventListener('pointermove', move); window.removeEventListener('pointercancel', undo); window.removeEventListener('pointerup', up); };
     window.addEventListener('pointermove', move, { passive: true }); window.addEventListener('pointercancel', undo); window.addEventListener('pointerup', up);
+  }
+  // Two slabs: the first item on the left, the second on the right, facing each other across a gap
+  duoVals(items, total, sel) {
+    const cx = 150, cy = 88, rx = 118, ry = 60, D = 30, share = items[1].value / total, h = Math.max(share > 0 ? 0.05 : 0, Math.min(share < 1 ? Math.PI - 0.05 : Math.PI, share * Math.PI));
+    // Slightly wider at the front, as if seen from a little above
+    const P = (a, r, y) => [cx + r * rx * Math.cos(a) * (1 + 0.09 * r * Math.sin(a)), cy + r * ry * Math.sin(a) + (y || 0)], T = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    const arc = (a, b, y) => { const n = Math.max(2, Math.ceil((b - a) / 0.09)); return Array.from({ length: n + 1 }, (_, i) => P(a + (b - a) * i / n, 1, y)); }, L = (pts) => 'M' + pts.map(T).join('L');
+    const O = [cx, cy], one = share <= 0 || share >= 1;
+    const C = [
+      { a: h, b: 2 * Math.PI - h, gap: one ? 0 : -15, cls: 'sL', c1: '#4C6BFF', c2: '#1023E0', c3: '#0713A0', w1: '#030A5C', w2: '#0A1AC4', w3: '#5C7BFF', face: '#0815A0', ec: '#9DB0FF', hc: '#5C7BFF', n1: '#A9BAFF', n2: '#4460F5', side: '#1A2A9C' },
+      { a: -h, b: h, gap: one ? 0 : 21, cls: 'sR', c1: '#D31A1A', c2: '#A30509', c3: '#640004', w1: '#310002', w2: '#7C0307', w3: '#D8343A', face: '#560003', ec: '#FF8E8E', hc: '#E0282E', n1: '#FFB3B3', n2: '#E0444A', side: '#7A1015' }];
+    const vis = C.map((c, i) => Object.assign(c, { i, on: sel === i, v: items[i].value })).filter((c) => c.v > 0);
+    const place = (c) => ({ dx: c.gap + (c.on ? (c.i ? 7 : -7) : 0), dy: c.on ? -9 : 0, op: sel == null || c.on ? 'none' : 'brightness(.55)', cls: one ? '' : c.cls });
+    const part = (c, a, b, front) => { const whole = b - a > 6.28, A = arc(a, b), top = L(whole ? A : [O].concat(A)) + 'Z', low = (e) => L([O, P(e, 1), P(e, 1, D), [cx, cy + D]]) + 'Z';
+      // Walls that face the viewer: the front of the rim, and any cut side that points down the screen
+      const rim = [[0, Math.PI], [-2 * Math.PI, -Math.PI], [2 * Math.PI, 3 * Math.PI]].map((q) => [Math.max(a, q[0]), Math.min(b, q[1])]).filter((q) => q[1] - q[0] > 0.001).map((q) => L(arc(q[0], q[1]).concat(arc(q[0], q[1], D).reverse())) + 'Z').join('');
+      const cut = whole || front ? '' : (-Math.cos(a) > 0 ? low(a) : '') + (Math.cos(b) > 0 ? low(b) : '');
+      return Object.assign(place(c), { top, wall: rim, faces: cut || 'M0 0', fill: 'url(#duT' + c.i + ')', wfill: 'url(#duW' + c.i + ')', face: c.face, ec: c.ec, edge: front ? L(c.i ? A.concat([O]) : [O].concat(A)) : top, hc: c.hc, halo: c.on && !front ? top : 'M0 0', so: front ? 0 : 0.5,
+        shadow: front ? 'M0 0' : L((whole ? [] : [O]).concat(A).map((p) => [p[0] + 12, p[1] + D + 7])) + 'Z', press: (e) => this.press(c.i, e) }); };
+    // Paint order: the larger slab, the smaller one, then the part of the larger slab that lies in front of it
+    const big = vis.length > 1 ? (h < Math.PI / 2 ? vis[0] : vis[1]) : vis[0], small = vis.find((c) => c !== big), parts = big ? [part(big, big.a, big.b)] : [];
+    if (small) parts.push(part(small, small.a, small.b), big.i ? part(big, 0, h, true) : part(big, h, Math.PI, true));
+    const p2 = Math.round(share * 100), txt = (i) => { const q = items[i].value / total * 100; return q > 0 && q < 1 ? '<1%' : q > 99 && q < 100 ? '>99%' : (i ? p2 : 100 - p2) + '%'; };
+    const nums = vis.map((c) => { const f = items[c.i].value / total, fs = f > 0.55 ? 38 : f > 0.3 ? 34 : f > 0.12 ? 28 : 23, m = one ? P(0, 0) : P(c.i ? 0 : Math.PI, f > 0.7 ? 0.42 : f > 0.3 ? 0.5 : f > 0.12 ? 0.64 : 0.76), x = +m[0].toFixed(1), y = +(m[1] + fs * 0.16).toFixed(1);
+      return Object.assign(place(c), { x, y, fs, t: txt(c.i), fill: 'url(#duN' + c.i + ')', rfill: 'url(#duR' + c.i + ')', side: c.side, ex: Array.from({ length: 7 }, (_, k) => ({ x: (x + (7 - k) * 0.75).toFixed(2), y: (y - (7 - k) * 0.55).toFixed(2) })), rf: 'translate(' + x + ' ' + (y + 1) + ') scale(1 -.62)', sh: 'translate(' + (x + 3) + ' ' + y + ') skewX(-52) scale(1 .5)' }); });
+    // One light sweep, cut to the shape of both tops
+    const clips = [{ p: 'polygon(' + [].concat.apply([], vis.map((c) => { const o = place(c); return (one ? [] : [O]).concat(arc(c.a, c.b), one ? [] : [O]).map((p) => ((p[0] + o.dx) / 3.2).toFixed(1) + '% ' + ((p[1] + o.dy) / 2.06).toFixed(1) + '%'); }).concat(one ? [] : [((cx + place(vis[0]).dx) / 3.2).toFixed(1) + '% ' + ((cy + place(vis[0]).dy) / 2.06).toFixed(1) + '%'])).join(',') + ')' }];
+    const defs = C.map((c) => { const xs = arc(c.a, c.b).map((p) => p[0]); return Object.assign({}, c, { t: 'duT' + c.i, w: 'duW' + c.i, n: 'duN' + c.i, r: 'duR' + c.i, x1: Math.min.apply(null, xs).toFixed(0), x2: (Math.max.apply(null, xs) + 1).toFixed(0) }); });
+    const sparks = [12, 46, 53, 86].map((x, k) => ({ x, b: 14 + (k * 13) % 30, s: 3 + k % 2, c: x < 51 ? '#8FA6FF' : '#FF7A7A', t: 3.4 + k % 3, d: -k * 0.8 }));
+    return { defs, parts, nums, clips, sparks };
   }
   componentWillUnmount() { if (this.off) this.off(); }
   renderVals() {
@@ -105,6 +173,7 @@ class Component extends DCLogic {
     const s = sel != null ? items[sel] : null;
     const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
     return {
+      isDuo: !!this.props.duo, isPie: !this.props.duo, duo: this.props.duo ? this.duoVals(items, total, sel) : null,
       showLegend: !this.props.nolegend,
       legStyle: 'display: flex; gap: 8px; padding: 4px 12px; box-sizing: border-box; max-width: 100%;' + (items.length > 4 ? ' overflow-x: auto; width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 40px' : ' flex-wrap: wrap; justify-content: center'),
       slices, side, labels, halos, grads, topOp: this.props.glass ? 0.95 : 1, sideOp: this.props.glass ? 0.97 : 1, shadowOp: this.props.glass ? 0.25 : 0.7,
