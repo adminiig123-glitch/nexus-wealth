@@ -290,5 +290,15 @@
   };
   $('skip').onclick = () => { localStorage.setItem('nw_skip', '1'); start(); };
   if (SHEET.cfg || localStorage.getItem('nw_skip')) start(); else { $('setup').style.display = 'block'; window.BARS(true); }
+  // Sliders: a touch or a scroll never moves them. Only dragging the round handle sideways does
+  let sl = null; const slEnd = () => { if (sl) sl.l.classList.remove('mv'); sl = null; };
+  addEventListener('pointerdown', (e) => { slEnd(); const l = e.isPrimary && !e.button && e.target.closest && e.target.closest('.sl'), i = l && l.querySelector('input[type=range]'); if (!i) return;
+    const b = i.getBoundingClientRect(), lo = +i.min, hi = +i.max, w = b.width - 24, x = b.left + 12 + w * (i.value - lo) / (hi - lo || 1);
+    if (Math.abs(e.clientX - x) < 28 && Math.abs(e.clientY - b.top - b.height / 2) < 28) sl = { l, i, id: e.pointerId, x: e.clientX, y: e.clientY, v: +i.value, lo, hi, w, on: false }; }, true);
+  addEventListener('pointermove', (e) => { if (!sl || e.pointerId !== sl.id) return; const dx = e.clientX - sl.x, dy = Math.abs(e.clientY - sl.y);
+    if (!sl.on) { if (dy > 8 && dy >= Math.abs(dx)) return slEnd(); if (Math.abs(dx) < 10) return; sl.on = true; sl.x = e.clientX; sl.l.classList.add('mv'); return; }
+    if (!sl.i.isConnected) return slEnd(); const st = +sl.i.step || 1, v = Math.min(sl.hi, Math.max(sl.lo, sl.lo + Math.round((sl.v + dx / sl.w * (sl.hi - sl.lo) - sl.lo) / st) * st)); if (Math.abs(v - sl.i.value) < st / 2) return;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(sl.i, String(+v.toFixed(6))); sl.i.dispatchEvent(new Event('input', { bubbles: true })); }, true);
+  addEventListener('pointerup', slEnd, true); addEventListener('pointercancel', slEnd, true);
   if (!window.NexusNative && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
