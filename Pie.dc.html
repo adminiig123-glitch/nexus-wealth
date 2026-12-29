@@ -8,27 +8,27 @@
 <x-dc>
 <helmet>
 <style>body{margin:0}
-.pw{position:relative;width:100%;max-width:300px;aspect-ratio:300/190;animation:pieBob 4s ease-in-out infinite;will-change:transform}
+.pw{position:relative;width:100%;max-width:300px;aspect-ratio:300/190;animation:pieBobT 20s ease-in-out infinite;will-change:transform}
 .pw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pw svg,.pw path{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pf{position:absolute;left:6.667%;width:86.667%;aspect-ratio:1;pointer-events:none}
 .pf.o{top:44.2%;transform:translateY(-50%) scaleY(.5538)}
 .pf.r{top:59%;transform:translateY(-50%) scaleY(.42)}
 .pf i{position:absolute;inset:0;border-radius:50%;will-change:transform}
-.pf.o i{background:conic-gradient(transparent 0 8%,#FFF3B0 19%,transparent 19.5% 58%,#93C5FD 66%,transparent 66.5%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 3.4s linear infinite}
-.pf.r i{border:1.5px solid rgba(242,207,91,.55);box-sizing:border-box;animation:ripple 3s ease-out infinite}
+.pf.o i{background:conic-gradient(transparent 0 8%,#FFF3B0 19%,transparent 19.5% 58%,#93C5FD 66%,transparent 66.5%);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spinT 17s linear infinite}
+.pf.r i{border:1.5px solid rgba(242,207,91,.55);box-sizing:border-box;animation:rippleT 15s ease-out infinite}
 /* Two slabs pulled apart, with standing numbers (Assets vs liabilities) */
-.du{position:relative;width:100%;max-width:340px;aspect-ratio:320/206;animation:pieBob 5s ease-in-out infinite;will-change:transform}
+.du{position:relative;width:100%;max-width:340px;aspect-ratio:320/206;animation:pieBobT 25s ease-in-out infinite;will-change:transform}
 .du svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .du svg,.du path{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .du .mv{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s}
 .du .sL{animation:duL 1s cubic-bezier(.2,1.25,.4,1) .15s both}.du .sR{animation:duR 1s cubic-bezier(.2,1.25,.4,1) .15s both}
 @keyframes duL{from{transform:translateX(17px)}}@keyframes duR{from{transform:translateX(-24px)}}
 .du .nu{animation:duN .7s cubic-bezier(.2,1.5,.4,1) .75s both}@keyframes duN{from{opacity:0;transform:translateY(-34px)}}
-.du .gl{position:absolute;border-radius:50%;pointer-events:none;animation:duG 3.6s ease-in-out infinite;will-change:opacity}@keyframes duG{0%,100%{opacity:.45}50%{opacity:1}}
+.du .gl{position:absolute;border-radius:50%;pointer-events:none;animation:duGT 18s ease-in-out infinite;will-change:opacity}@keyframes duG{0%,100%{opacity:.45}50%{opacity:1}}
 .du .sw{position:absolute;inset:0;pointer-events:none;animation:nxVeil .5s ease 1.2s both}
-.du .sw i{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:duS 4.4s ease-in-out 1.2s infinite both;will-change:transform}@keyframes duS{0%{transform:translateX(-170%) skewX(-18deg)}55%,100%{transform:translateX(400%) skewX(-18deg)}}
-.du .sp{position:absolute;border-radius:50%;pointer-events:none;animation:floatUp 4s linear infinite both}
+.du .sw i{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:duST 22s ease-in-out 1.2s infinite both;will-change:transform}@keyframes duS{0%{transform:translateX(-170%) skewX(-18deg)}55%,100%{transform:translateX(400%) skewX(-18deg)}}
+.du .sp{position:absolute;border-radius:50%;pointer-events:none;animation:floatUpT 20s linear infinite both}
 </style>
 </helmet>
 <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: Inter, sans-serif; color: #fff; background: transparent">
@@ -130,7 +130,7 @@ class Component extends DCLogic {
     // One light sweep, cut to the shape of both tops
     const clips = [{ p: 'polygon(' + [].concat.apply([], vis.map((c) => { const o = place(c); return (one ? [] : [O]).concat(arc(c.a, c.b), one ? [] : [O]).map((p) => ((p[0] + o.dx) / 3.2).toFixed(1) + '% ' + ((p[1] + o.dy) / 2.06).toFixed(1) + '%'); }).concat(one ? [] : [((cx + place(vis[0]).dx) / 3.2).toFixed(1) + '% ' + ((cy + place(vis[0]).dy) / 2.06).toFixed(1) + '%'])).join(',') + ')' }];
     const defs = C.map((c) => { const xs = arc(c.a, c.b).map((p) => p[0]); return Object.assign({}, c, { t: 'duT' + c.i, w: 'duW' + c.i, n: 'duN' + c.i, r: 'duR' + c.i, x1: Math.min.apply(null, xs).toFixed(0), x2: (Math.max.apply(null, xs) + 1).toFixed(0) }); });
-    const sparks = [12, 46, 53, 86].map((x, k) => ({ x, b: 14 + (k * 13) % 30, s: 3 + k % 2, c: x < 51 ? '#8FA6FF' : '#FF7A7A', t: 3.4 + k % 3, d: -k * 0.8 }));
+    const sparks = [12, 46, 53, 86].map((x, k) => ({ x, b: 14 + (k * 13) % 30, s: 3 + k % 2, c: x < 51 ? '#8FA6FF' : '#FF7A7A', t: 17 + k % 3 * 5, d: -k * 0.8 }));
     return { defs, parts, nums, clips, sparks };
   }
   componentWillUnmount() { if (this.off) this.off(); }

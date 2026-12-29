@@ -222,7 +222,7 @@
     if (SHEET.cfg && !window.PREVIEW) enqueue({ action: 'setLtp', company, ltp: n });
     SHEET.timers['L' + company] = setTimeout(() => { delete SHEET.draftL[company]; if (SHEET.cfg && !window.PREVIEW) SHEET.flush(); else SHEET.post({ action: 'setLtp', company, ltp: n }); }, 900);
   };
-  setInterval(() => { if (document.visibilityState === 'visible' && !Object.keys(SHEET.draft).length && !Object.keys(SHEET.draftL).length) SHEET.load(); }, 30000);
+  setInterval(() => { if (document.visibilityState === 'visible' && !Object.keys(SHEET.draft).length && !Object.keys(SHEET.draftL).length && Date.now() - REST.load > (REST.on ? 119000 : 29000)) { REST.load = Date.now(); SHEET.load(); } }, 30000); // every 2 minutes while nobody touches the screen
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') SHEET.load(); });
 
   // ---------- FX (INR per unit) from the Google Sheet ----------
@@ -290,6 +290,16 @@
   };
   $('skip').onclick = () => { localStorage.setItem('nw_skip', '1'); start(); };
   if (SHEET.cfg || localStorage.getItem('nw_skip')) start(); else { $('setup').style.display = 'block'; window.BARS(true); }
+  // Battery: 25 seconds without a touch and the moving background, glows and pies stand still; the next touch starts them again.
+  // With the battery at 20% or less and not charging this happens after 6 seconds
+  const REST = window.REST = { on: false, last: Date.now(), low: false, wake: () => { REST.last = Date.now(); if (REST.on) put(false); } };
+  const put = (on) => { REST.on = on; document.documentElement.classList.toggle('nxrest', on); const a = window.__app; if (a && a.nxShell) a.nxShell(a.state); if (!on && Date.now() - REST.load > 30000) { REST.load = Date.now(); SHEET.load(); } };
+  REST.load = Date.now();
+  ['pointerdown', 'pointermove', 'touchmove', 'wheel', 'keydown', 'focus'].forEach((k) => addEventListener(k, REST.wake, { capture: true, passive: true }));
+  document.addEventListener('scroll', REST.wake, { capture: true, passive: true }); document.addEventListener('visibilitychange', REST.wake);
+  setInterval(() => { if (!REST.on && document.visibilityState === 'visible' && Date.now() - REST.last > (REST.low ? 6000 : 25000)) put(true); }, 3000);
+  try { if (navigator.getBattery) navigator.getBattery().then((b) => { const f = () => { REST.low = b.level <= .2 && !b.charging; }; f(); b.addEventListener('levelchange', f); b.addEventListener('chargingchange', f); }).catch(() => {}); } catch (e) {}
+
   // Sliders: a touch or a scroll never moves them. Only dragging the round handle sideways does
   let sl = null; const slEnd = () => { if (sl) sl.l.classList.remove('mv'); sl = null; };
   addEventListener('pointerdown', (e) => { slEnd(); const l = e.isPrimary && !e.button && e.target.closest && e.target.closest('.sl'), i = l && l.querySelector('input[type=range]'); if (!i) return;

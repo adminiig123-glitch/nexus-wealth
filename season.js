@@ -57,6 +57,10 @@
       e.className = q.k; e.style.cssText = 'left:' + ((i + rnd(.1, .9)) / q.n * 100).toFixed(1) + '%;top:' + y.toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + (s * (q.r || 1)).toFixed(1) + 'px;--o:' + rnd(q.o[0], q.o[1]).toFixed(2) + ';--x:' + rnd(-14, 14).toFixed(1) + 'vw;animation-duration:' + t.toFixed(2) + 's;animation-delay:-' + rnd(0, t).toFixed(2) + 's';
       if (q.k === 'puff' || q.k === 'burst') e.style.margin = (-s / 2).toFixed(0) + 'px';
       b.style.cssText = 'background:' + q.bg[i % q.bg.length] + ';animation-duration:' + rnd(2.6, 5.2).toFixed(2) + 's;animation-delay:-' + rnd(0, 5).toFixed(2) + 's'; if (q.spin) b.className = 'spin';
+      // Falling and swaying on one element: half as many layers for the graphics chip. ...T movements hold several rounds, so the page is woken up less often
+      const B = b.style, A = e.style, x = (v, n) => (parseFloat(v) * n).toFixed(2) + 's';
+      if (q.k === 'fall' && window.CSS && CSS.supports('translate', '0 1px')) { A.animationName = 'sFallT,' + (q.spin ? 'sSpinT' : 'sSwayT'); A.animationDuration = x(A.animationDuration, 5) + ',' + x(B.animationDuration, 10); A.animationDelay += ',' + B.animationDelay; A.animationTimingFunction = 'linear,ease-in-out'; B.animation = 'none'; B.willChange = 'auto'; }
+      else if (q.k === 'glim') { A.animationName = 'sGlimT'; A.animationDuration = x(A.animationDuration, 8); }
       e.append(b); all.push(e);
     } });
     host.replaceChildren(...all);

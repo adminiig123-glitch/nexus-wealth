@@ -84,7 +84,7 @@ try { if (window.NexusNative && NexusNative.insets) nxInsets(NexusNative.insets(
     if (ios) { say('Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.'); return; }
     say('Open this link on your phone to install the app.');
   };
-  setInterval(function () { b.style.display = !installed() && !(window.__app && window.__app.state && window.__app.state.auth) ? 'block' : 'none'; }, 700);
+  var it = setInterval(function () { if (window.__app && window.__app.state && window.__app.state.auth) clearInterval(it); b.style.display = !installed() && !(window.__app && window.__app.state && window.__app.state.auth) ? 'block' : 'none'; }, 700);
 })();
 </script>
 </body>

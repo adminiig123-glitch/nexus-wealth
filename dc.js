@@ -1,5 +1,9 @@
 /* Tiny runtime that renders Design Component (.dc.html) templates with React. */
 (function () {
+  // Number and date texts are the same as always; the formatter behind them is kept instead of being built for every value
+  const NFMT = {}, DFMT = {}, dl = Date.prototype.toLocaleDateString;
+  Number.prototype.toLocaleString = function (l, o) { const k = l + (o ? JSON.stringify(o) : ''); return (NFMT[k] || (NFMT[k] = new Intl.NumberFormat(l, o))).format(this.valueOf()); };
+  Date.prototype.toLocaleDateString = function (l, o) { if (!o || !(o.day || o.month || o.year || o.weekday) || isNaN(this)) return dl.call(this, l, o); const k = l + JSON.stringify(o); return (DFMT[k] || (DFMT[k] = new Intl.DateTimeFormat(l, o))).format(this); };
   const h = React.createElement;
   const REG = {};
   const EVT = { onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', onsubmit: 'onSubmit', onkeydown: 'onKeyDown', onblur: 'onBlur', onfocus: 'onFocus', onpointerdown: 'onPointerDown' };
@@ -19,11 +23,6 @@
     return v;
   }
   const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
-  function attrVal(raw, scope) {
-    const m = raw.match(WHOLE);
-    if (m) return lookup(m[1], scope);
-    return raw.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); });
-  }
   function styleObj(str) {
     const o = {};
     String(str).split(';').forEach((d) => {
@@ -76,61 +75,102 @@
     return h(React.Fragment, { key }, ...out);
   }
 
-  function conv(node, scope, key, inSvg) {
+  // Templates are read once and turned into functions, so a page change only fills in values. A part without any
+  // value in it is made once and handed to React again, which then skips it.
+  const LAZY = [], STY = new Map();
+  const styleOf = (s) => { let o = STY.get(s); if (!o) { if (STY.size > 4000) STY.clear(); STY.set(s, o = styleObj(s)); } return o; };
+  function getter(path) {
+    path = path.trim();
+    if (/^(true|false|null)$|^-?\d+(\.\d+)?$|^'.*'$/.test(path)) { const v = lookup(path, []); return () => v; }
+    const parts = path.split('.'), a = parts[0], n = parts.length;
+    return (scope) => { let v; for (let i = scope.length - 1; i >= 0; i--) if (scope[i] && a in scope[i]) { v = scope[i][a]; break; }
+      for (let k = 1; k < n && v != null; k++) v = v[parts[k]]; return v; };
+  }
+  const bare = (s) => getter(s.replace(/[{}]/g, ''));
+  // "text {{a}} text": the fixed pieces and the getters in turn
+  function mixed(raw) { const out = []; let at = 0; raw.replace(/\{\{([^}]+)\}\}/g, (m, p, i) => { if (i > at) out.push(raw.slice(at, i)); out.push({ p: p.trim(), g: getter(p) }); at = i + m.length; return m; }); if (at < raw.length) out.push(raw.slice(at)); return out; }
+  function attrFn(raw) {
+    const m = raw.match(WHOLE); if (m) return getter(m[1]);
+    const L = mixed(raw); if (!L.some((x) => x.g)) return null;
+    return (scope) => { let s = ''; for (const x of L) { if (x.g) { const v = x.g(scope); if (v != null) s += v; } else s += x; } return s; };
+  }
+  const fix = (v) => { const f = () => v; f.fixed = true; return f; };
+  function make(node, key, inSvg) {
     if (node.nodeType === 3) {
       const t = node.nodeValue;
-      if (!t.trim()) return t.indexOf('\n') >= 0 ? null : t;
-      if (t.indexOf('{{') < 0) return t;
-      const nm = window.NXPRIV && NAMES[t.replace(/[{}\s]/g, '')]; if (nm) return veil(key, nm);
-      const s = t.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = lookup(p, scope); return v == null ? '' : window.NXPRIV && PRIVATE[p.trim()] && /\d/.test(v) ? '₹1' : String(v); });
-      return window.NXPRIV ? hideIn(s, key, inSvg) : s;
+      if (!t.trim()) return t.indexOf('\n') >= 0 ? null : fix(t);
+      if (t.indexOf('{{') < 0) return fix(t);
+      const nm = NAMES[t.replace(/[{}\s]/g, '')], L = mixed(t);
+      return (scope) => {
+        const pv = window.NXPRIV; if (pv && nm) return veil(key, nm);
+        let s = ''; for (const x of L) { if (x.g) { const v = x.g(scope); if (v != null) s += pv && PRIVATE[x.p] && /\d/.test(v) ? '₹1' : String(v); } else s += x; }
+        return pv ? hideIn(s, key, inSvg) : s; };
     }
     if (node.nodeType !== 1) return null;
     const tag = node.localName;
-    if (tag === 'sc-if') {
-      return lookup(node.getAttribute('value').replace(/[{}]/g, ''), scope) ? h(React.Fragment, { key }, kids(node, scope, inSvg)) : null;
-    }
+    if (tag === 'sc-if') { const g = bare(node.getAttribute('value')), K = later(node, inSvg); return (scope) => g(scope) ? h(React.Fragment, { key }, K()(scope)) : null; }
     if (tag === 'sc-for') {
-      const list = lookup(node.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
-      const as = node.getAttribute('as') || 'item';
-      return h(React.Fragment, { key }, list.map((it, i) => h(React.Fragment, { key: it && it.key || i }, kids(node, scope.concat([{ [as]: it, $index: i }]), inSvg))));
+      const g = bare(node.getAttribute('list')), as = node.getAttribute('as') || 'item', K = later(node, inSvg);
+      return (scope) => h(React.Fragment, { key }, (g(scope) || []).map((it, i) => h(React.Fragment, { key: it && it.key || i }, K()(scope.concat([{ [as]: it, $index: i }])))));
     }
     if (tag === 'dc-import') {
-      const props = { key };
-      for (const a of node.attributes) { if (a.name === 'name' || a.name.indexOf('hint-') === 0) continue; props[camel(a.name)] = attrVal(a.value, scope); }
-      const C = REG[node.getAttribute('name')];
-      if (C && props.later) { delete props.later; delete props.key; return h(Later, { key, make: () => h(C, props) }); }
-      return C ? h(C, props) : null;
+      const A = []; for (const a of node.attributes) { if (a.name === 'name' || a.name.indexOf('hint-') === 0) continue; A.push([camel(a.name), attrFn(a.value), a.value]); }
+      const nm = node.getAttribute('name');
+      return (scope) => { const props = { key }; for (const a of A) props[a[0]] = a[1] ? a[1](scope) : a[2];
+        const C = REG[nm]; if (C && props.later) { delete props.later; delete props.key; return h(Later, { key, make: () => h(C, props) }); }
+        return C ? h(C, props) : null; };
     }
-    const svg = inSvg || tag === 'svg';
-    const name = svg ? node.tagName.replace(/^svg:/, '') : tag;
-    const props = { key };
+    const svg = inSvg || tag === 'svg', name = svg ? node.tagName.replace(/^svg:/, '') : tag, A = [];
+    let still = true; // nothing in here can change
     for (const a of node.attributes) {
-      let n = a.name; const raw = a.value;
-      if (n.indexOf('hint-') === 0 || n === 'xmlns') continue;
-      let v = attrVal(raw, scope);
-      if (EVT[n]) { props[EVT[n]] = v; continue; }
-      if (n === 'style') { props.style = styleObj(v); continue; }
-      if (n === 'ref') { props.ref = v; continue; }
-      if (ATTR[n]) n = ATTR[n];
-      else if (svg && n.indexOf('-') > 0 && n.indexOf('aria-') !== 0 && n.indexOf('data-') !== 0) n = camel(n);
-      if (window.NXPRIV && typeof v === 'string' && (n === 'aria-label' || n === 'title')) v = strip(v);
-      if (BOOL[n]) v = v === '' || v === true || v === 'true' || (v && v !== 'false');
-      props[n] = v;
+      let n = a.name; const raw = a.value; if (n.indexOf('hint-') === 0 || n === 'xmlns') continue;
+      const g = attrFn(raw), x = { g, v: raw, n };
+      if (g) still = false;
+      if (EVT[n]) x.n = EVT[n];
+      else if (n === 'style') { x.style = 1; if (!g) x.v = styleObj(raw); }
+      else if (n !== 'ref') {
+        if (ATTR[n]) n = ATTR[n]; else if (svg && n.indexOf('-') > 0 && n.indexOf('aria-') !== 0 && n.indexOf('data-') !== 0) n = camel(n);
+        x.n = n; x.pv = n === 'aria-label' || n === 'title'; x.bool = BOOL[n]; if (x.pv || (n === 'className' && /\bnx(fig|val)\b/.test(raw))) still = false;
+      }
+      A.push(x);
     }
-    if (window.NXPRIV && /\bnx(fig|val)\b/.test(props.className || '')) props.className += ' nxpb';
-    if (name === 'input' || name === 'textarea' || name === 'select') {
-      if ('value' in props && !props.onChange) { props.defaultValue = props.value; delete props.value; }
-      if ('checked' in props && !props.onChange) { props.defaultChecked = props.checked; delete props.checked; }
-      if ('value' in props && props.value == null) props.value = '';
-      if (props['data-opts']) { const L = props['data-opts']; delete props['data-opts']; delete props.key; return h(name, Object.assign({ key }, props), L.map((o) => h('option', { key: o[0], value: o[0] }, o[1]))); }
-      if ('data-ask' in props) { const lock = props['data-lock']; delete props['data-ask']; delete props['data-lock']; delete props.key; return h(AskInput, { key, tag: name, p: props, lock, children: name === 'select' ? kids(node, scope, svg) : null }); }
+    const field = name === 'input' || name === 'textarea' || name === 'select', empty = name === 'input' || name === 'img' || name === 'br' || name === 'hr' || name === 'meta' || name === 'link';
+    if (field) still = false;
+    const K = empty ? null : later(node, svg);
+    const props = (scope) => { const props = { key }, pv = window.NXPRIV;
+      for (const x of A) { let v = x.g ? x.g(scope) : x.v;
+        if (x.style) { props.style = x.g ? styleOf(String(v)) : v; continue; }
+        if (x.pv && pv && typeof v === 'string') v = strip(v);
+        if (x.bool) v = v === '' || v === true || v === 'true' || (v && v !== 'false');
+        props[x.n] = v; }
+      if (pv && /\bnx(fig|val)\b/.test(props.className || '')) props.className += ' nxpb';
+      return props; };
+    if (field) return (scope) => {
+      const p = props(scope);
+      if ('value' in p && !p.onChange) { p.defaultValue = p.value; delete p.value; }
+      if ('checked' in p && !p.onChange) { p.defaultChecked = p.checked; delete p.checked; }
+      if ('value' in p && p.value == null) p.value = '';
+      if (p['data-opts']) { const L = p['data-opts']; delete p['data-opts']; return h(name, p, L.map((o) => h('option', { key: o[0], value: o[0] }, o[1]))); }
+      if ('data-ask' in p) { const lock = p['data-lock']; delete p['data-ask']; delete p['data-lock']; delete p.key; return h(AskInput, { key, tag: name, p, lock, children: name === 'select' ? K()(scope) : null }); }
       // "50,000" would otherwise be read as 50
-      if (NUM[props.inputMode] && props.onChange) { const fn = props.onChange; props.onChange = (e) => fn({ target: { value: e.target.value.replace(/,/g, '') } }); }
-    }
-    if (name === 'input' || name === 'img' || name === 'br' || name === 'hr' || name === 'meta' || name === 'link') return h(name, props);
-    return h(name, props, ...kids(node, scope, svg));
+      if (NUM[p.inputMode] && p.onChange) { const fn = p.onChange; p.onChange = (e) => fn({ target: { value: e.target.value.replace(/,/g, '') } }); }
+      return empty ? h(name, p) : h(name, p, ...K()(scope)); };
+    let kept = null;
+    const f = (scope) => { if (kept) return kept; const e = empty ? h(name, props(scope)) : h(name, props(scope), ...K()(scope)); if (still && (empty || K().fixed)) { kept = e; f.fixed = true; } return e; };
+    return f;
   }
+  // The children of a node, read the first time they are needed or when the phone has a quiet moment
+  function later(node, inSvg) { let f = null; const get = () => { if (!f) { f = kids(node, inSvg); node = null; } return f; }; LAZY.push(get); return get; }
+  function kids(node, inSvg) {
+    const F = []; let i = 0;
+    node.childNodes.forEach((c) => { const f = make(c, i++, inSvg); if (f) F.push(f); });
+    const n = F.length, all = (scope) => { const out = []; for (let k = 0; k < n; k++) { const r = F[k](scope); if (r !== null && r !== undefined) out.push(r); } return out; };
+    Object.defineProperty(all, 'fixed', { get: () => F.every((f) => f.fixed) });
+    return all;
+  }
+  const quiet = window.requestIdleCallback || ((fn) => setTimeout(() => fn({ timeRemaining: () => 4 }), 60));
+  const ahead = (t) => { while (LAZY.length && t.timeRemaining() > 2) LAZY.shift()(); if (LAZY.length) quiet(ahead); };
+
   // Draws a heavy part just after the page's first frame. Its height from last time is kept free, so nothing moves
   let tall = 0;
   class Later extends React.Component {
@@ -139,12 +179,6 @@
     componentWillUnmount() { this.gone = true; cancelAnimationFrame(this.r); if (this.state.on && this.box) tall = this.box.offsetHeight; }
     render() { return this.state.on ? this.props.make() : h('div', { ref: this.at, style: { height: tall || 290 } }); }
   }
-  function kids(node, scope, inSvg) {
-    const out = []; let i = 0;
-    node.childNodes.forEach((c) => { const r = conv(c, scope, i++, inSvg); if (r !== null && r !== undefined) out.push(r); });
-    return out;
-  }
-
   const injected = {};
   function define(name, src) {
     const inner = src.slice(src.indexOf('<x-dc>') + 6, src.lastIndexOf('</x-dc>'));
@@ -154,7 +188,8 @@
     const doc = new DOMParser().parseFromString('<!doctype html><html><body>' + tplSrc + '</body></html>', 'text/html');
     const root = doc.body;
     const js = src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/)[1];
-    class DCLogic extends React.Component { render() { return h(React.Fragment, null, kids(root, [this.renderVals()], false)); } }
+    const page = kids(root, false); setTimeout(() => quiet(ahead), 3000);
+    class DCLogic extends React.Component { render() { return h(React.Fragment, null, page([this.renderVals()])); } }
     const C = new Function('DCLogic', 'React', js + '\n;return Component;')(DCLogic, React);
     REG[name] = C;
     return C;

@@ -66,16 +66,16 @@ button,a,input,select{font-family:Inter,sans-serif}
 .nxtabs button[aria-selected=true]::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shimmer 1.4s ease-out 1 both}
 .nxin{display:flex;flex-direction:column;gap:12px}
 .nxbig{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 0 28px var(--kg);flex-shrink:0}.nxbig>b{position:absolute;pointer-events:none}
-.nxbig .ring{left:-50%;top:-150%;width:200%;height:400%;background:conic-gradient(transparent 0deg,#fff 40deg,var(--k) 70deg,transparent 110deg 180deg,var(--k) 220deg,#fff 250deg,transparent 290deg);animation:spin 6s linear infinite}
+.nxbig .ring{left:-50%;top:-150%;width:200%;height:400%;background:conic-gradient(transparent 0deg,#fff 40deg,var(--k) 70deg,transparent 110deg 180deg,var(--k) 220deg,#fff 250deg,transparent 290deg);animation:spinT 30s linear infinite}
 .nxbig .in{inset:1.5px;border-radius:23px;background:radial-gradient(circle at 85% 0,var(--kg),transparent 60%),#070b09}
-.nxbig .sh{top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmer 4s ease-in-out infinite}
-.nxbig .dot{bottom:4px;width:3px;height:3px;border-radius:50%;background:var(--k);animation:floatUp 5s linear infinite both}
+.nxbig .sh{top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmerT 20s ease-in-out infinite}
+.nxbig .dot{bottom:4px;width:3px;height:3px;border-radius:50%;background:var(--k);animation:floatUpT 25s linear infinite both}
 .nxbig .tx{position:relative;padding:18px 20px;display:flex;flex-direction:column;gap:4px}.nxbig span{font-size:13px;color:#d4d4d4}.nxbig strong{font:700 32px/1.15 'Space Grotesk',sans-serif;color:var(--k);overflow-wrap:anywhere}.nxbig em{font-style:normal;font-size:13px;line-height:1.45;color:#b3b3b3}
 .nxseg{display:flex;gap:6px}.nxseg button{flex:1;min-height:44px;padding:0;border-radius:12px;border:1px solid #333;background:#0f0f0f;color:#c4c4c4;font:600 13px Inter,sans-serif;cursor:pointer}.nxseg button[aria-pressed=true]{border-color:var(--k);color:#fff;background:var(--kg)}.nxseg button:disabled{opacity:.4}
 .nxbox{border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(9,11,10,.92);padding:14px}.nxbox h3,.nxhow b{margin:0 0 10px;font:600 14px Inter,sans-serif;color:#fff;display:block}
 .nxbox .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:#c4c4c4}.nxbox .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .nxin .ln{stroke-dasharray:1;animation:nxDraw 1.3s cubic-bezier(.4,.1,.2,1) both}@keyframes nxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.nxin .ar{animation:nxVeil .8s ease .7s both}.nxin .pt{animation:nxVeil .3s ease 1.2s both}.nxin .pu{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out 1.2s infinite both}
+.nxin .ar{animation:nxVeil .8s ease .7s both}.nxin .pt{animation:nxVeil .3s ease 1.2s both}.nxin .pu{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out 1.2s 3 both}
 .nxsx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nxsx div{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(9,11,10,.92);padding:12px;display:flex;flex-direction:column;gap:3px}.nxsx span{font-size:12px;color:#b3b3b3}.nxsx b{font:700 16px 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
 .nxbox .br+.br{margin-top:12px}.br div{display:flex;gap:10px;font-size:13px;color:#e5e5e5}.br span{flex:1;min-width:0}.br p{margin:6px 0 0;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.br i{display:block;height:100%;border-radius:8px;transform-origin:left;animation:barIn .9s cubic-bezier(.2,.8,.2,1) both}
 .nxbox .sl{display:block}.nxbox .sl+.sl{margin-top:6px}.sl span{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#d4d4d4}.sl b{color:var(--k)}
@@ -95,11 +95,11 @@ button,a,input,select{font-family:Inter,sans-serif}
 .txown+.txown{border-top:1px solid rgba(255,255,255,.08);padding-top:6px}.txduo{display:flex;gap:8px}.txduo select{flex:1;min-width:0;height:46px;padding:0 10px;border-radius:12px;border:1px solid #444;background:#0a0a0a;color:#fff;font:500 14px Inter,sans-serif}
 .txh{margin:6px 0 -2px;font:600 15px Inter,sans-serif;color:#F2CF5B}.txtip{display:flex;flex-direction:column;gap:5px}.txtip b{font:600 14px Inter,sans-serif;color:#fff}.txtip strong{font:700 15px 'Space Grotesk',sans-serif;color:var(--k)}.txtip p{margin:0;font-size:13px;line-height:1.5;color:#c9c9c9}
 /* Income is the highlighted tab; the Expenses menu button carries the Tax tag */
-#root .nxtab.inc{position:relative;isolation:isolate;margin:0 3px;color:#D9FBE6;background:linear-gradient(160deg,rgba(74,222,128,.34),rgba(6,56,27,.75) 70%);box-shadow:0 0 0 1px rgba(134,239,172,.4),0 0 18px rgba(34,197,94,.38),inset 0 1px 0 rgba(255,255,255,.25)}
-#root .nxtab.inc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background:linear-gradient(100deg,transparent 35%,rgba(220,255,232,.4) 50%,transparent 65%) 130% 0/250% 100% no-repeat;animation:incSh 5s ease-in-out infinite}@keyframes incSh{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+#root .nxtab.inc{overflow:hidden;position:relative;isolation:isolate;margin:0 3px;color:#D9FBE6;background:linear-gradient(160deg,rgba(74,222,128,.34),rgba(6,56,27,.75) 70%);box-shadow:0 0 0 1px rgba(134,239,172,.4),0 0 18px rgba(34,197,94,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+#root .nxtab.inc::before{content:"";position:absolute;top:0;bottom:0;left:0;width:250%;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(220,255,232,.4) 50%,transparent 65%);animation:incShT 25s ease-in-out infinite}@keyframes incSh{0%,55%{transform:translateX(-78%)}100%{transform:translateX(36%)}}
 #root .nxtab.inc svg{filter:drop-shadow(0 0 7px rgba(134,239,172,.75))}#root .nxtab.inc.on{color:#fff;background:linear-gradient(160deg,#3BD17C,#0B6B34 75%);box-shadow:0 0 0 1px #A7F3C5,0 0 24px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.45)}
 .nxmore.tax{position:relative;border:1px solid #F2CF5B;background:linear-gradient(160deg,#3a2c08,#141008 70%);box-shadow:0 0 18px rgba(242,207,91,.4)}.nxmore.tax svg{fill:#F9DF86}.nxmore.tax>b{position:absolute;left:50%;top:-11px;transform:translateX(-50%);padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#FFF1B8,#E8B923 60%,#B27F0B);color:#1a1200;font:700 12px/1.2 Inter,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.6)}
-.nxmore.tax::after{content:"";position:absolute;inset:-1px;border-radius:22px;border:2px solid #F2CF5B;pointer-events:none;animation:taxP 2.8s ease-out infinite}@keyframes taxP{0%{transform:none;opacity:.7}60%,100%{transform:scale(1.18);opacity:0}}
+.nxmore.tax::after{content:"";position:absolute;inset:-1px;border-radius:22px;border:2px solid #F2CF5B;pointer-events:none;animation:taxPT 14s ease-out infinite}@keyframes taxP{0%{transform:none;opacity:.7}60%,100%{transform:scale(1.18);opacity:0}}
 .nxinc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:16px;margin-bottom:12px;border-radius:20px;border:1px solid #4ADE80;background:linear-gradient(135deg,rgba(34,197,94,.32),rgba(5,46,22,.9) 60%,#031008);--hi:#fff;--c:#8CF0B4;--lo:#4ADE80}.nxinc>div{display:flex;align-items:baseline;gap:2px;font-size:34px}#root .nxinc input{flex:1;min-width:0;height:48px;padding:0;border:0;outline:none;text-align:left;font-size:34px!important;caret-color:#fff}.nxpriv .nxinc input{background-clip:border-box!important;-webkit-background-clip:border-box!important;filter:none}
 /* Customize */
 .czb{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;border:1px dashed var(--c);background:rgba(10,10,10,.85);font-size:13px;line-height:1.4;color:#e8e8e8}.czb span{flex:1}.czb button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--c);color:#0a0a0a;font:700 14px Inter,sans-serif;cursor:pointer}
@@ -165,12 +165,29 @@ button,a,input,select{font-family:Inter,sans-serif}
 @keyframes soft{0%,100%{opacity:.82}50%{opacity:1}}
 @keyframes ringOut{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 @keyframes openUp{from{opacity:0;transform:translate3d(0,48%,0)}to{opacity:1;transform:none}}
-.nxglow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--g),inset 0 0 28px var(--g);animation:breathe 4s ease-in-out infinite;will-change:opacity}
+.nxglow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--g),inset 0 0 28px var(--g);animation:breatheT 20s ease-in-out infinite;will-change:opacity}
 .nxpulse{position:relative}.nxpulse::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(242,207,91,.6);animation:ringOut 2s ease-out infinite;will-change:transform,opacity;pointer-events:none}
 .nxtile{position:relative;flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 30% 0,var(--a),var(--b) 78%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -7px 12px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.16),0 5px 12px rgba(0,0,0,.55)}
 .nxtile::before{content:"";position:absolute;left:-12%;right:-12%;top:-34%;height:82%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.06))}
 .nxtile svg{position:relative;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.45))}
 @keyframes sFall{from{transform:translate3d(0,-12vh,0)}to{transform:translate3d(var(--x),112vh,0)}}
+@keyframes sFallT{0%,20%,40%,60%,80%{translate:0 -12vh}19.999%,39.999%,59.999%,79.999%,100%{translate:var(--x) 112vh}}
+@keyframes sSwayT{0%,20%,40%,60%,80%,100%{transform:translate3d(-11px,0,0) rotate(-16deg)}10%,30%,50%,70%,90%{transform:translate3d(11px,0,0) rotate(20deg)}}
+@keyframes sSpinT{0%,20%,40%,60%,80%,100%{transform:translate3d(-14px,0,0) rotate3d(1,.6,.3,0deg)}10%,30%,50%,70%,90%{transform:translate3d(14px,0,0) rotate3d(1,.6,.3,320deg)}}
+@keyframes sGlimT{0%,12.5%,25%,37.5%,50%,62.5%,75%,87.5%,100%{opacity:.08;transform:scale(.7)}6.25%,18.75%,31.25%,43.75%,56.25%,68.75%,81.25%,93.75%{opacity:var(--o);transform:scale(1)}}
+@keyframes floatUpT{0%,20%,40%,60%,80%{transform:translateY(0);opacity:0}4%,24%,44%,64%,84%{opacity:1}19.999%,39.999%,59.999%,79.999%,100%{transform:translateY(-150px);opacity:0}}
+@keyframes shimmerT{0%,20%,40%,60%,80%{transform:translateX(-160%) skewX(-20deg)}12%,32%,52%,72%,92%{transform:translateX(260%) skewX(-20deg)}19.999%,39.999%,59.999%,79.999%,100%{transform:translateX(260%) skewX(-20deg) }}
+@keyframes pieBobT{0%,20%,40%,60%,80%,100%{transform:translateY(0)}10%,30%,50%,70%,90%{transform:translateY(-7px)}}
+@keyframes rippleT{0%,20%,40%,60%,80%{transform:scale(.55);opacity:.7}19.999%,39.999%,59.999%,79.999%,100%{transform:scale(1.3);opacity:0}}
+@keyframes softT{0%,20%,40%,60%,80%,100%{opacity:.82}10%,30%,50%,70%,90%{opacity:1}}
+@keyframes breatheT{0%,20%,40%,60%,80%,100%{opacity:.25}10%,30%,50%,70%,90%{opacity:1}}
+@keyframes blinkT{0%,20%,40%,60%,80%,100%{opacity:1}10%,30%,50%,70%,90%{opacity:.25}}
+@keyframes duGT{0%,20%,40%,60%,80%,100%{opacity:.45}10%,30%,50%,70%,90%{opacity:1}}
+@keyframes duST{0%,20%,40%,60%,80%{transform:translateX(-170%) skewX(-18deg)}11%,31%,51%,71%,91%{transform:translateX(400%) skewX(-18deg)}19.999%,39.999%,59.999%,79.999%,100%{transform:translateX(400%) skewX(-18deg) }}
+@keyframes incShT{0%,20%,40%,60%,80%{transform:translateX(-78%)}11%,31%,51%,71%,91%{transform:translateX(-78%) }19.999%,39.999%,59.999%,79.999%,100%{transform:translateX(36%)}}
+@keyframes taxPT{0%,20%,40%,60%,80%{transform:none;opacity:.7}12%,32%,52%,72%,92%{transform:scale(1.18);opacity:0}19.999%,39.999%,59.999%,79.999%,100%{transform:scale(1.18);opacity:0 }}
+@keyframes spinT{to{transform:rotate(1800deg)}}
+@keyframes orbitT{to{transform:rotate(1800deg)}}
 @keyframes sRise{0%{transform:translate3d(0,108vh,0);opacity:0}12%{opacity:var(--o)}75%{opacity:var(--o)}100%{transform:translate3d(var(--x),18vh,0);opacity:0}}
 @keyframes sRain{from{transform:rotate(9deg) translate3d(0,-20vh,0)}to{transform:rotate(9deg) translate3d(0,125vh,0)}}
 @keyframes sGlim{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:var(--o);transform:scale(1)}}
@@ -187,7 +204,7 @@ button,a,input,select{font-family:Inter,sans-serif}
 .nxseason .rise{animation-name:sRise}.nxseason .rain{animation-name:sRain}
 .nxseason .glim{animation-name:sGlim;animation-timing-function:ease-in-out}.nxseason .burst{animation-name:sBurst;animation-timing-function:ease-out}.nxseason .puff{animation-name:sPuff;animation-timing-function:ease-out}
 .nxcover .nxseason *{animation-play-state:paused!important}
-.nxlive-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9FFE6,#22C55E 55%,#15803D);box-shadow:0 0 8px rgba(34,197,94,.9);animation:soft 2.4s ease-in-out infinite}
+.nxlive-dot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9FFE6,#22C55E 55%,#15803D);box-shadow:0 0 8px rgba(34,197,94,.9);animation:softT 12s ease-in-out infinite}
 .nxopen{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid rgba(34,197,94,.55);background:rgba(5,46,22,.7);color:#86EFAC;font-size:12px;font-weight:700;letter-spacing:0}
 .nxsec{display:flex;align-items:baseline;gap:8px;margin:12px 2px 0;font:700 17px 'Space Grotesk',sans-serif;color:#fff}.nxsec span{margin-left:auto;font:500 13px Inter,sans-serif;color:#E9B4B4}
 .nxsum{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:22px;border:1px solid rgba(248,113,113,.3);background:linear-gradient(160deg,rgba(127,29,29,.55),rgba(24,6,6,.92) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 26px rgba(0,0,0,.45)}
@@ -197,6 +214,10 @@ button,a,input,select{font-family:Inter,sans-serif}
 .nxdebt .am{text-align:right;font:700 17px 'Space Grotesk',sans-serif;white-space:nowrap}.nxdebt .am span{display:block;margin-top:2px;font:500 12px Inter,sans-serif;color:#E2B6B6}
 .nxexp{border-color:rgba(253,186,116,.32);background:linear-gradient(160deg,rgba(154,72,14,.55),rgba(26,12,3,.92) 62%)}.nxexp span{color:#F3CFA8}.nxexp div+div{border-left-color:rgba(253,186,116,.2)}
 .nxgo{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border-radius:16px;border:1px solid rgba(253,186,116,.35);background:rgba(28,13,3,.85);color:#FDD9B0;font:500 13px/1.4 Inter,sans-serif;text-align:left;cursor:pointer}.nxgo span{margin-left:auto;font-size:18px}
+/* Nobody has touched the screen for a while: decoration stands still until the next touch */
+.nxrest .nxseason i,.nxrest .nxseason b,.nxrest .nxseason .moon,.nxrest .nxbig .ring,.nxrest .nxbig .sh,.nxrest .nxbig .dot,.nxrest .nxglow::after,.nxrest .nxtab.inc::before,.nxrest .nxmore.tax::after,.nxrest .nxlive-dot,.nxrest .nxlive-dot::after,.nxrest .pw,.nxrest .pf i,.nxrest .du,.nxrest .du .gl,.nxrest .du .sw i,.nxrest .du .sp,.nxrest #root [style*=infinite],.nxrest .nxpulse::after{animation-play-state:paused!important}
+#root .nxmain{overflow-x:hidden!important}/* the turning ring of a pie could push the page 3 px sideways */
+.nxmain[data-back] .rise,.nxmain .nxbig.rise{animation-duration:.34s!important}
 [data-off]::after,[data-off] *,[data-off] *::before,[data-off] *::after{animation-play-state:paused!important}
 .nxprog{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}.nxprog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#22C55E,#A7F3D0);transform-origin:left;animation:grow .7s ease both}
 .nxfacts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#E2B6B6}.nxfacts b{color:#fff;font-weight:600}
@@ -249,8 +270,8 @@ button,a,input,select{font-family:Inter,sans-serif}
 <sc-if value="{{isLogin}}">
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: calc(26px + var(--sat)) 24px 16px; box-sizing: border-box; overflow-y: auto; background: radial-gradient(circle at 50% 28%, rgba(242,207,91,.10), transparent 55%)">
 <div style="flex: 1 1 0; min-height: 8px"></div>
-<div style="position: relative; width: 168px; height: 168px; animation: pieBob 5s ease-in-out infinite">
-<div aria-hidden="true" style="position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(242,207,91,.35), transparent 70%); animation: soft 4s ease-in-out infinite"></div>
+<div style="position: relative; width: 168px; height: 168px; animation: pieBobT 25s ease-in-out infinite">
+<div aria-hidden="true" style="position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(242,207,91,.35), transparent 70%); animation: softT 20s ease-in-out infinite"></div>
 <img class="nxlogo" src="logo.webp" alt="Nexus Wealth logo" style="position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.7))"></div>
 <div style="margin-top: 6px; font: 700 31px 'Cinzel', serif; letter-spacing: 3px; background: linear-gradient(100deg, #8a6a12 0%, #F2CF5B 30%, #FFF3B0 50%, #E8B923 70%, #8a6a12 100%); -webkit-background-clip: text; background-clip: text; color: transparent">NEXUS WEALTH</div>
 <div style="margin-top: 6px; font: 600 10.5px Inter, sans-serif; letter-spacing: 4px; color: #d6c387">YOUR WEALTH. YOUR CONTROL</div>
@@ -301,13 +322,13 @@ button,a,input,select{font-family:Inter,sans-serif}
 <sc-if value="{{isHome}}">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <button onClick="{{openNw}}" class="rise" style="text-align: left; border: none; border-radius: 26px; padding: 0; background: transparent; color: #fff; cursor: pointer; position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(242,207,91,.18)">
-<div aria-hidden="true" style="position: absolute; left: -50%; top: -150%; width: 200%; height: 400%; background: conic-gradient(from 0deg, transparent 0deg, #FFF3B0 40deg, #E8B923 70deg, transparent 110deg, transparent 180deg, #B8860B 220deg, #FFF3B0 250deg, transparent 290deg); animation: spin 5s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: -50%; top: -150%; width: 200%; height: 400%; background: conic-gradient(from 0deg, transparent 0deg, #FFF3B0 40deg, #E8B923 70deg, transparent 110deg, transparent 180deg, #B8860B 220deg, #FFF3B0 250deg, transparent 290deg); animation: spinT 25s linear infinite"></div>
 <div aria-hidden="true" style="position: absolute; inset: 1.5px; border-radius: 25px; background: linear-gradient(150deg, rgba(36,28,8,.96), rgba(5,5,5,.94) 60%)"></div>
-<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,243,176,.16), transparent); animation: shimmer 3.6s ease-in-out infinite"></div>
-<sc-for list="{{sparks}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 10px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #FFE58A; box-shadow: 0 0 8px #F2CF5B; animation: floatUp {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,243,176,.16), transparent); animation: shimmerT 18s ease-in-out infinite"></div>
+<sc-for list="{{sparks}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 10px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #FFE58A; box-shadow: 0 0 8px #F2CF5B; animation: floatUpT {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
 <div style="position: relative; padding: 22px">
 <div style="font-size: 12px; letter-spacing: 2px; color: #F2CF5B; font-weight: 600">TOTAL NET WORTH</div>
-<div class="nxfig" style="font-size: {{nwFs}}; margin: 6px 0 4px; --hi: #FFF9DC; --c: #F2CF5B; --lo: #B27F0B; animation: soft 2.8s ease-in-out infinite">{{nwFmt}}</div>
+<div class="nxfig" style="font-size: {{nwFs}}; margin: 6px 0 4px; --hi: #FFF9DC; --c: #F2CF5B; --lo: #B27F0B; animation: softT 14s ease-in-out infinite">{{nwFmt}}</div>
 <div style="font-size: 13px; color: {{nwChgColor}}">{{nwChgText}} · View history ›</div>
 <div style="display: flex; align-items: flex-end; gap: 4px; height: 46px; margin-top: 16px">
 <sc-for list="{{spark}}" as="b"><div style="flex: 1; height: {{b.h}}%; border-radius: 3px; background: linear-gradient(#F2CF5B, rgba(242,207,91,.15)); transform-origin: bottom; animation: grow .7s ease both; animation-delay: {{b.d}}ms"></div></sc-for>
@@ -316,34 +337,34 @@ button,a,input,select{font-family:Inter,sans-serif}
 </button>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <button onClick="{{goAssets}}" class="rise" style="text-align: left; border: none; border-radius: 22px; padding: 0; background: transparent; color: #fff; cursor: pointer; position: relative; overflow: hidden; animation-delay: .1s; box-shadow: 0 0 24px rgba(59,130,246,.18)">
-<div aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; background: conic-gradient(from 0deg, transparent 0deg, #93C5FD 40deg, #2563EB 70deg, transparent 110deg, transparent 180deg, #2563EB 220deg, #93C5FD 250deg, transparent 290deg); animation: spin 5s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; background: conic-gradient(from 0deg, transparent 0deg, #93C5FD 40deg, #2563EB 70deg, transparent 110deg, transparent 180deg, #2563EB 220deg, #93C5FD 250deg, transparent 290deg); animation: spinT 25s linear infinite"></div>
 <div aria-hidden="true" style="position: absolute; inset: 1.5px; border-radius: 21px; background: linear-gradient(160deg, rgba(11,26,51,.96), rgba(5,5,5,.94))"></div>
-<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: shimmer 4s ease-in-out infinite; animation-delay: .1s"></div>
-<sc-for list="{{sparksB}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 8px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #93C5FD; box-shadow: 0 0 8px #2563EB; animation: floatUp {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: shimmerT 20s ease-in-out infinite; animation-delay: .1s"></div>
+<sc-for list="{{sparksB}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 8px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #93C5FD; box-shadow: 0 0 8px #2563EB; animation: floatUpT {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
 <div style="position: relative; padding: 18px">
 <div style="font-size: 12px; color: #93C5FD; font-weight: 600">ASSETS</div>
-<div class="nxfig" style="font-size: {{assetFs}}; margin: 6px 0; --hi: #FFFFFF; --c: #A9D0FF; --lo: #8FC0FF; animation: soft 2.8s ease-in-out infinite">{{assetShort}}</div>
+<div class="nxfig" style="font-size: {{assetFs}}; margin: 6px 0; --hi: #FFFFFF; --c: #A9D0FF; --lo: #8FC0FF; animation: softT 14s ease-in-out infinite">{{assetShort}}</div>
 <div style="font-size: 12px; color: #a3a3a3">{{assetCount}} classes ›</div>
 </div>
 </button>
 <button onClick="{{goLiab}}" class="rise" style="text-align: left; border: none; border-radius: 22px; padding: 0; background: transparent; color: #fff; cursor: pointer; position: relative; overflow: hidden; animation-delay: .2s; box-shadow: 0 0 24px rgba(239,68,68,.18)">
-<div aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; background: conic-gradient(from 0deg, transparent 0deg, #FCA5A5 40deg, #DC2626 70deg, transparent 110deg, transparent 180deg, #DC2626 220deg, #FCA5A5 250deg, transparent 290deg); animation: spin 5s linear infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: -100%; top: -100%; width: 300%; height: 300%; background: conic-gradient(from 0deg, transparent 0deg, #FCA5A5 40deg, #DC2626 70deg, transparent 110deg, transparent 180deg, #DC2626 220deg, #FCA5A5 250deg, transparent 290deg); animation: spinT 25s linear infinite"></div>
 <div aria-hidden="true" style="position: absolute; inset: 1.5px; border-radius: 21px; background: linear-gradient(160deg, rgba(42,10,10,.96), rgba(5,5,5,.94))"></div>
-<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: shimmer 4s ease-in-out infinite; animation-delay: .2s"></div>
-<sc-for list="{{sparksR}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 8px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #FCA5A5; box-shadow: 0 0 8px #DC2626; animation: floatUp {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent); animation: shimmerT 20s ease-in-out infinite; animation-delay: .2s"></div>
+<sc-for list="{{sparksR}}" as="p"><span aria-hidden="true" style="position: absolute; bottom: 8px; left: {{p.x}}%; width: {{p.s}}px; height: {{p.s}}px; border-radius: 50%; background: #FCA5A5; box-shadow: 0 0 8px #DC2626; animation: floatUpT {{p.t}}s linear infinite; animation-delay: {{p.d}}s"></span></sc-for>
 <div style="position: relative; padding: 18px">
 <div style="font-size: 12px; color: #FCA5A5; font-weight: 600">LIABILITIES</div>
-<div class="nxfig" style="font-size: {{liabFs}}; margin: 6px 0; --hi: #FFFFFF; --c: #FFB4B4; --lo: #FF9C9C; animation: soft 2.8s ease-in-out infinite">{{liabShort}}</div>
+<div class="nxfig" style="font-size: {{liabFs}}; margin: 6px 0; --hi: #FFFFFF; --c: #FFB4B4; --lo: #FF9C9C; animation: softT 14s ease-in-out infinite">{{liabShort}}</div>
 <div style="font-size: 12px; color: #a3a3a3">Loans and dues ›</div>
 </div>
 </button>
 </div>
 <div class="nxglow rise" style="--g: rgba(242,207,91,.28); position: relative; overflow: hidden; border-radius: 24px; padding: 14px 6px 12px; background: radial-gradient(circle at 50% 46%, rgba(34,170,238,.26), rgba(190,24,93,.15) 45%, rgba(0,0,0,.55) 75%); border: 1px solid rgba(242,207,91,.28); animation: rise .6s ease .3s both">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 1px solid rgba(147,197,253,.35); animation: ripple 3.4s ease-out infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 1px solid rgba(252,165,165,.3); animation: ripple 3.4s ease-out 1.7s infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: orbit 10s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #FFF3B0; box-shadow: 0 0 14px 5px rgba(242,207,91,.85)"></div></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: orbit 14s linear reverse infinite"><div style="position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: #93C5FD; box-shadow: 0 0 12px 4px rgba(59,130,246,.8)"></div></div>
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: shimmer 6s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 1px solid rgba(147,197,253,.35); animation: rippleT 17s ease-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; border: 1px solid rgba(252,165,165,.3); animation: rippleT 17s ease-out 1.7s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: orbitT 50s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #FFF3B0; box-shadow: 0 0 14px 5px rgba(242,207,91,.85)"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 300px; height: 300px; margin: -150px 0 0 -150px; animation: orbitT 70s linear reverse infinite"><div style="position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; border-radius: 50%; background: #93C5FD; box-shadow: 0 0 12px 4px rgba(59,130,246,.8)"></div></div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: shimmerT 30s ease-in-out infinite"></div>
 <div style="position: relative; display: flex; align-items: center; padding: 2px 12px"><span style="flex: 1; font-size: 13px; font-weight: 600; color: #FFF3B0">Assets vs liabilities</span><span style="font-size: 12px; color: {{debtCol}}">{{debtTxt}}</span></div>
 <div style="position: relative"><dc-import name="Pie" items="{{splitPie}}" duo="{{ true }}" later="{{ true }}"></dc-import></div>
 </div>
@@ -804,7 +825,7 @@ button,a,input,select{font-family:Inter,sans-serif}
 <sc-if value="{{inTabsOn}}"><div style="margin-bottom: 12px"><div class="nxtabs" role="tablist"><sc-for list="{{inTabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
 </div></sc-if><sc-if value="{{inOv}}">
 <label class="nxinc nxglow" style="--g: rgba(74,222,128,.34)">
-<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); animation: shimmer 3.5s ease-in-out infinite; pointer-events: none"></span>
+<span aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); animation: shimmerT 17.5s ease-in-out infinite; pointer-events: none"></span>
 <span style="font-size: 12px; font-weight: 600; color: #BBF7D0">Income per month</span>
 <div><span class="nxfig" aria-hidden="true">₹</span><input class="nxfig" data-ask="1" data-lock="{{incLock}}" value="{{incMonRow.val}}" onChange="{{incMonRow.set}}" inputmode="decimal" aria-label="Income per month"></div>
 <span style="font-size: 12px; color: #86EFAC">{{incMonSub}}</span></label>
@@ -814,9 +835,9 @@ button,a,input,select{font-family:Inter,sans-serif}
 <div style="font-size: 12px; color: #a3a3a3">Ticks every second</div>
 </div>
 <div class="nxglow" style="--g: rgba(74,222,128,.34); position: relative; border-radius: 24px; padding: 12px 4px 8px; margin-bottom: 12px; background: radial-gradient(circle at 50% 45%, rgba(34,197,94,.22), rgba(3,10,6,.9) 65%); overflow: hidden;">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(74,222,128,.35); animation: ripple 3.2s ease-out infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(74,222,128,.25); animation: ripple 3.2s ease-out 1.6s infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 290px; height: 290px; margin: -145px 0 0 -145px; animation: orbit 9s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #BBF7D0; box-shadow: 0 0 12px 4px rgba(74,222,128,.8)"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(74,222,128,.35); animation: rippleT 16s ease-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(74,222,128,.25); animation: rippleT 16s ease-out 1.6s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 290px; height: 290px; margin: -145px 0 0 -145px; animation: orbitT 45s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #BBF7D0; box-shadow: 0 0 12px 4px rgba(74,222,128,.8)"></div></div>
 <div style="position: absolute; left: 16px; top: 12px; font-size: 13px; font-weight: 600; color: #BBF7D0">Income mix</div>
 <div style="position: absolute; right: 16px; top: 12px; font-size: 12px; color: #86EFAC">{{incMonFmt}} / month</div>
 <div style="position: relative; padding-top: 18px"><dc-import name="Pie" items="{{incPie}}" glass="{{ true }}"></dc-import></div>
@@ -828,10 +849,10 @@ button,a,input,select{font-family:Inter,sans-serif}
 <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px">
 <sc-for list="{{incTypes}}" as="t"><button onClick="{{t.tap}}" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid {{t.bc}}; background: {{t.bg}}; color: #fff; text-align: left; cursor: pointer"><span style="display: flex; align-items: center; gap: 8px; width: 100%"><sc-if value="{{t.rm}}"><span style="width: 18px; height: 18px; border-radius: 5px; border: 1px solid #EF4444; background: {{t.chk}}"></span></sc-if><span style="flex: 1; font-size: 14px; font-weight: 700">{{t.name}}</span><span style="font-size: 15px; font-weight: 700; color: #4ADE80">{{t.fmt}}</span></span><span style="font-size: 12px; color: #86a893">{{t.sub}}</span><sc-for list="{{t.parts}}" as="q"><span style="display: flex; width: 100%; font-size: 12px; color: #a7c4b0"><span style="flex: 1">· {{q.name}}</span><span>{{q.fmt}}</span></span></sc-for><sc-if value="{{t.edit}}"><span style="font-size: 12px; color: #4ADE80">Tap to edit</span></sc-if></button></sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 8px; margin: 4px 2px 8px"><div style="flex: 1; font-size: 13px; font-weight: 600">Financial health</div><span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; animation: blink 1.4s infinite"></span><span style="font-size: 12px; color: #86EFAC">Live from all your data</span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin: 4px 2px 8px"><div style="flex: 1; font-size: 13px; font-weight: 600">Financial health</div><span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; animation: blinkT 7s infinite"></span><span style="font-size: 12px; color: #86EFAC">Live from all your data</span></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px">
 <sc-for list="{{kpis}}" as="k"><div role="button" tabindex="0" onClick="{{k.open}}" aria-label="How {{k.label}} is calculated" style="cursor: pointer; position: relative; overflow: hidden; border-radius: 18px; padding: 12px; border: 1px solid {{k.bc}}; background: linear-gradient(160deg, {{k.bg}}, #030805 70%); display: flex; flex-direction: column; gap: 6px; animation: rise .5s ease both">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 5s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmerT 25s ease-in-out infinite"></div>
 <div style="display: flex; align-items: center; gap: 8px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" style="flex: none; transform: rotate(-90deg)"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="{{k.col}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="{{k.off}}" style="animation: ringIn 1.2s cubic-bezier(.2,.8,.2,1) both; filter: drop-shadow(0 0 4px {{k.col}})"></circle></svg>
 <div style="min-width: 0"><div style="font-size: 12px; color: #a3a3a3">{{k.label}}</div><div style="font: 700 18px 'Space Grotesk', sans-serif; color: {{k.col}}; white-space: nowrap">{{k.val}}</div></div></div>
 <div style="font-size: 12px; color: #9ca3af; line-height: 1.35">{{k.note}}</div>
@@ -1135,10 +1156,10 @@ button,a,input,select{font-family:Inter,sans-serif}
 </div></sc-for>
 </div>
 <sc-if value="{{divHasPie}}"><div class="nxglow" style="--g: rgba(96,165,250,.34); position: relative; overflow: hidden; border-radius: 24px; padding: 12px 4px 10px; margin: -20px 0 40px; background: radial-gradient(circle at 50% 50%, rgba(37,99,235,.28), rgba(2,6,15,.95) 68%); border: 1px solid rgba(147,197,253,.35);">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(147,197,253,.4); animation: ripple 3.2s ease-out infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(147,197,253,.25); animation: ripple 3.2s ease-out 1.6s infinite"></div>
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 290px; height: 290px; margin: -145px 0 0 -145px; animation: orbit 9s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #DBEAFE; box-shadow: 0 0 12px 4px rgba(96,165,250,.85)"></div></div>
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: shimmer 5s ease-in-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(147,197,253,.4); animation: rippleT 16s ease-out infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; border: 1px solid rgba(147,197,253,.25); animation: rippleT 16s ease-out 1.6s infinite"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 54%; width: 290px; height: 290px; margin: -145px 0 0 -145px; animation: orbitT 45s linear infinite"><div style="position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #DBEAFE; box-shadow: 0 0 12px 4px rgba(96,165,250,.85)"></div></div>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: shimmerT 25s ease-in-out infinite"></div>
 <div style="position: relative; display: flex; padding: 2px 14px"><span style="flex: 1; font-size: 13px; font-weight: 600; color: #DBEAFE">Dividend contribution</span><span style="font-size: 12px; color: #93c5fd">{{divYrFmt}} a year</span></div>
 <div style="position: relative; padding-top: 6px"><dc-import name="Pie" items="{{divPie}}" glass="{{ true }}"></dc-import></div>
 </div></sc-if>
@@ -1274,7 +1295,7 @@ class Component extends DCLogic {
     document.addEventListener('visibilitychange', () => this.nxShell(this.state));
     // In privacy mode a hidden amount opens for typing only after the owner's fingerprint or phone lock
     document.addEventListener('focusin', (e) => { const el = e.target; if (window.NXPRIV && el.closest && el.closest('#root') && el.matches('input[inputmode=decimal],input[inputmode=numeric]')) { el.blur(); this.nxShow(); } });
-    this.nxShell();
+    this.nxShell(); window.addEventListener('resize', () => { this.nxW = 0; });
     this.t = setInterval(() => { const el = this.state && this.state.inc && document.querySelector('[data-earned]'); if (el && el.firstChild && this.nxEarned) el.firstChild.nodeValue = this.nxEarned(); }, 1000); }
   // Asks for the fingerprint or phone lock; resolves true only for the owner
   async nxOwner() { if (this.nxAsking) return false; this.nxAsking = true; try { return !!(await window.unlock()); } catch (e) { return false; } finally { this.nxAsking = false; } }
@@ -1283,17 +1304,19 @@ class Component extends DCLogic {
   // Keeps one history entry while anything is open so the phone's Back button closes it instead of leaving the app
   nxShell(prev) {
     const st = this.state || {}, a = (prev || {}).scr || 'home', b = st.scr || 'home', main = document.querySelector('.nxmain');
+    if (a !== b || !!st.inc !== !!(prev || {}).inc) this.nxBusy = performance.now() + 350; // the page change comes first, the background's next frames after it
+    if (window.REST && prev !== undefined && prev !== this.state && (!!(prev || {}).auth !== !!st.auth || !!(prev || {}).unl !== !!st.unl)) window.REST.wake();
     if (a !== b && main) main.toggleAttribute('data-back', b === 'home' && !st.unl);
-    const vid = this.nxVid, still = !!st.inc || document.hidden || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const vid = this.nxVid, still = !!st.inc || document.hidden || !!(window.REST && window.REST.on) || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.nxRest = still;
     const hs = document.querySelector('.nxhs'), hk = hs && (st.per || 'Monthly') + hs.firstElementChild.getAttribute('width'); // newest values first in view
     if (hk !== this.nxHk) { this.nxHk = hk; if (hs) hs.scrollLeft = hs.scrollWidth; }
     if (vid && vid.paused !== still) { if (still) vid.pause(); else { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } }
     if (window.IntersectionObserver) { const io = this.nxIO = this.nxIO || new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.removeAttribute('data-off') : e.target.setAttribute('data-off', '')), { rootMargin: '40px' }), seen = this.nxSeen = this.nxSeen || new Set();
       seen.forEach((e) => { if (!e.isConnected) { io.unobserve(e); seen.delete(e); } });
-      document.querySelectorAll('#root .nxglow,#root .pw,.nxmain button.rise').forEach((e) => { if (!seen.has(e)) { seen.add(e); io.observe(e); } }); }
+      document.querySelectorAll('#root .nxglow,#root .pw,#root .du,.nxmain button.rise,.nxmain .nxbig').forEach((e) => { if (!seen.has(e)) { seen.add(e); io.observe(e); } }); }
     this.nxPos = this.nxPos || {};
-    if (a !== b && main) { const up = { assets: 1, stocks: 1, home: 1 }[b] && !(a === 'home' || (a === 'assets' && b === 'stocks')) ; main.scrollTop = up ? this.nxPos[b] || 0 : 0; }
+    if (a !== b && main) { const up = { assets: 1, stocks: 1, home: 1 }[b] && !(a === 'home' || (a === 'assets' && b === 'stocks')) , to = up ? this.nxPos[b] || 0 : 0; if (to || this.nxPos[a]) main.scrollTop = to; } // no measuring when both pages are at the top
     if (this.nxTop && !this.nxHist) { try { history.pushState({ nx: 1 }, ''); this.nxHist = true; } catch (e) {} }
     else if (!this.nxTop && this.nxHist && st.auth) { this.nxHist = false; this.nxSkip = true; try { history.back(); } catch (e) { this.nxSkip = false; } }
     const D = document.querySelectorAll('#root [aria-modal=true]'), d = D[D.length - 1] || null;
@@ -1622,11 +1645,11 @@ class Component extends DCLogic {
     const real = REAL[per] && REAL[per].length >= 2 ? REAL[per] : null;
     const hv = real ? real.map((x) => x[1]) : (H[per] || H.Monthly).map((v) => v * nw), hl = real ? real.map((x) => x[0]) : L[per] || L.Monthly;
     // History chart: true-value line chart with a labelled y axis
-    const hc = (() => { const cv = (v) => cur === 'INR' ? v : v / (RATE[cur] || 1), V = hv.map(cv), n = V.length;
+    const hc = scr !== 'home' ? { grid: [], x: [], pts: [] } : (() => { const cv = (v) => cur === 'INR' ? v : v / (RATE[cur] || 1), V = hv.map(cv), n = V.length;
       let lo = Math.min.apply(null, V), hi = Math.max.apply(null, V); if (hi === lo) { hi += 1; lo -= 1; }
       const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw);
       lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (lo < 0 && Math.min.apply(null, V) >= 0) lo = 0;
-      const room = Math.max(180, (document.getElementById('root').clientWidth || window.innerWidth) - 108), gap = { Daily: 36, Yearly: 52, All: 0 }[per], W = Math.max(room, (n - 1) * (gap == null ? 50 : gap) + 48);
+      const room = Math.max(180, (this.nxW || (this.nxW = document.getElementById('root').clientWidth) || window.innerWidth) - 108), gap = { Daily: 36, Yearly: 52, All: 0 }[per], W = Math.max(room, (n - 1) * (gap == null ? 50 : gap) + 48);
       const X = (i) => 22 + (n > 1 ? i * (W - 48) / (n - 1) : (W - 48) / 2), Y = (v) => 10 + (hi - v) / (hi - lo) * 160;
       const shortV = (v) => cur === 'INR' ? '₹' + Math.round(v).toLocaleString('en-IN') : Math.round(v).toLocaleString('en-US');
       const fullV = (v) => cur === 'INR' ? f(v) : cur + ' ' + Math.round(v).toLocaleString('en-US');
@@ -1735,7 +1758,7 @@ class Component extends DCLogic {
     const spT = (e) => dMon(e.d) + (e.o ? ' · ' + e.o[0] + ' ' + e.o[1].toLocaleString('en-IN', { maximumFractionDigits: 2 }) : ''), spEdit = (e) => set({ sf: { id: e.id, a: String(e.o ? e.o[1] : e.a), cur: e.o ? e.o[0] : 'INR', c: inCat(e.c), d: e.d, n: e.n || '' } });
     const spNew = () => set({ sf: { a: '', cur: BU.cur || BV, c: '', d: TD, n: '' }, menu: false, lE: false }), SF = st.sf || {}, spRt = RATE[SF.cur] || 1, exT = rmOn || st.lE ? 'rec' : ['bud', 'sp', 'lim'].indexOf(st.etab) < 0 ? 'rec' : st.etab, limC = (c) => (BU.lc || {})[c] || ((BU.lim || {})[c] ? 'INR' : BV), limOf = (c) => nm((BU.lim || {})[c]) * (RATE[limC(c)] || 1);
     const exIns = () => { const now = TD.slice(0, 7), first = SPN.reduce((a, e) => e.d.slice(0, 7) < a ? e.d.slice(0, 7) : a, BU.s || now), step = (m, k) => isoD(new Date(+m.slice(0, 4), +m.slice(5) - 1 + k, 1)).slice(0, 7), mN = (m) => MS[+m.slice(5) - 1] + ' ' + m.slice(0, 4);
-      const m = st.bm && st.bm >= first && st.bm <= now ? st.bm : now, live = m === now, GR2 = '#4ADE80', AM = '#FBBF24', RE = '#F87171', C = buMonth(m), dots = [12, 28, 45, 63, 78, 91].map((x, i) => ({ x, t: 4 + i % 3, d: -i * 0.9 })), big = (v) => String(v).length > 14 ? '25px' : '34px', has = BCAT.some((c) => limOf(c) > 0);
+      const m = st.bm && st.bm >= first && st.bm <= now ? st.bm : now, live = m === now, GR2 = '#4ADE80', AM = '#FBBF24', RE = '#F87171', C = buMonth(m), dots = [12, 28, 45, 63, 78, 91].map((x, i) => ({ x, t: 20 + i % 3 * 5, d: -i * 0.9 })), big = (v) => String(v).length > 14 ? '25px' : '34px', has = BCAT.some((c) => limOf(c) > 0);
       const mo = { m: mN(m), p0: m <= first, n0: live, prev: () => set({ bm: step(m, -1) }), next: () => set({ bm: step(m, 1) }) }, base = { dots, mo, vw: { v: BV, L: CURL, set: (e) => setBu({ view: e.target.value }) }, k: GR2, stats: null, go: null, cats: [], list: null, rows: null, bars: null, how: [] }, tot = (L, k) => L.reduce((a, c) => a + C[c][k], 0);
       const HOW = 'Expenses with due dates count as spent once they are marked paid. Bills that come less often than every month count as their monthly share.';
       if (exT === 'sp') { const L = SPN.filter((e) => e.d.slice(0, 7) === m).sort((a, b) => a.d < b.d ? 1 : -1), T = L.reduce((a, e) => a + e.a, 0);
@@ -1766,15 +1789,15 @@ class Component extends DCLogic {
       seasonRef: window.SEASON.mount,
       vref: this.nxVref = this.nxVref || ((el) => { // A video on the page keeps the phone's screen on, so it plays off the page and its frames are drawn here
         if (!el) { if (this.nxVid) this.nxVid.pause(); this.nxVid = null; return; }
-        const v = this.nxVid = el.nxVideo = document.createElement('video'), next = (fn) => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(fn) : requestAnimationFrame(fn);
+        const v = this.nxVid = el.nxVideo = document.createElement('video'), next = (fn) => setTimeout(fn, 16); let shownAt = -1; // a timer: asking for video or animation frames would make the whole page be worked through 30 times a second
         // Drawing happens in a worker, so it never holds up taps and scrolling
         let paint = null, w = null; const here = () => { if (paint) return; if (w) w.terminate(); const c = el.getContext('2d', { alpha: false }); paint = () => c.drawImage(v, 0, 0, el.width, el.height); };
         if (window.VideoFrame && window.Worker && el.transferControlToOffscreen) try {
           w = new Worker(URL.createObjectURL(new Blob(["let c,x;onmessage=(e)=>{const d=e.data;if(d.c){c=d.c;x=c.getContext('2d',{alpha:false});return}x.drawImage(d.f,0,0,c.width,c.height);d.f.close();postMessage(1)};postMessage(0)"], { type: 'text/javascript' })));
           let busy = 0; w.onerror = here; setTimeout(here, 1500);
-          w.onmessage = (e) => { if (e.data) { busy--; return; } if (paint) return; const off = el.transferControlToOffscreen(); w.postMessage({ c: off }, [off]); paint = () => { if (busy > 1) return; const f = new VideoFrame(v); busy++; w.postMessage({ f }, [f]); }; if (v.readyState >= 2) paint(); };
+          w.onmessage = (e) => { if (e.data) { busy--; return; } if (paint) return; const off = el.transferControlToOffscreen(); w.postMessage({ c: off }, [off]); paint = () => { if (busy > 1) return; const f = new VideoFrame(v); if (f.timestamp === shownAt) { f.close(); return; } shownAt = f.timestamp; busy++; w.postMessage({ f }, [f]); }; if (v.readyState >= 2) paint(); };
         } catch (e) { here(); } else here();
-        const draw = () => { if (paint && v.readyState >= 2) try { paint(); } catch (e) {} if (this.nxVid === v) next(draw); };
+        let going = 0; const draw = () => { going = 0; if (paint && v.readyState >= 2 && !(performance.now() < this.nxBusy)) try { paint(); } catch (e) {} if (this.nxVid === v && !v.paused && !going) { going = 1; next(draw); } }; v.addEventListener('playing', () => { if (!going) draw(); });
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.addEventListener('play', () => { if (this.nxRest) v.pause(); }); v.addEventListener('loadeddata', draw, { once: true }); v.src = 'bg.mp4'; }),
       isLogin: !st.auth, inApp: !!st.auth, login: () => window.unlock().then((ok) => { if (!ok) return; 
         // Start the animation exactly where the logo and the button are on the login page
@@ -1823,9 +1846,9 @@ class Component extends DCLogic {
       title: titles[scr], back: () => set({ scr: back[scr], menu: false }),
       goAssets: () => set({ scr: 'assets' }), goLiab: () => set({ scr: 'liab' }), goAnalytics: () => set({ scr: 'analytics' }),
       nwFmt: f(nw), nwFs: fit(f(nw), 38, 13), assetFs: 'min(24px, ' + (61 / f(assetTotal).length).toFixed(2) + 'vw)', liabFs: 'min(24px, ' + (61 / f(liabTotal).length).toFixed(2) + 'vw)', nwChgText: (nwChg >= 0 ? '▲ ' : '▼ ') + Math.abs(nwChg).toFixed(1) + '% last month', nwChgColor: nwChg >= 0 ? '#4ADE80' : '#F87171', assetShort: sh(assetTotal), liabShort: sh(liabTotal), assetCount: aRaw.length, assetFmt: f(assetTotal), liabFmt: f(liabTotal), stockFmt: f(stockTotal),
-      sparks: [8, 18, 30, 42, 55, 63, 72, 81, 90, 96].map((x, i) => ({ x, s: 2 + (i % 3), t: 3 + (i % 4), d: (i * 0.7) % 4 })),
-      sparksB: [12, 34, 55, 74, 90].map((x, i) => ({ x, s: 2 + (i % 2), t: 3 + (i % 3), d: i * 0.8 })),
-      sparksR: [20, 40, 62, 80, 94].map((x, i) => ({ x, s: 2 + (i % 2), t: 3.5 + (i % 3), d: i * 0.9 + 0.4 })),
+      sparks: [8, 18, 30, 42, 55, 63, 72, 81, 90, 96].map((x, i) => ({ x, s: 2 + (i % 3), t: 15 + (i % 4) * 5, d: (i * 0.7) % 4 })),
+      sparksB: [12, 34, 55, 74, 90].map((x, i) => ({ x, s: 2 + (i % 2), t: 15 + (i % 3) * 5, d: i * 0.8 })),
+      sparksR: [20, 40, 62, 80, 94].map((x, i) => ({ x, s: 2 + (i % 2), t: 17.5 + (i % 3) * 5, d: i * 0.9 + 0.4 })),
       spark: sp.map((v, i) => ({ h: Math.round((v - spMn) / ((spMx - spMn) || 1) * 85 + 15), d: i * 40 })),
       splitPie: [Object.assign(P('Assets', assetTotal, '#1023E0', 'linear-gradient(135deg,#8FA6FF,#1023E0 55%,#0713A0)'), { tone: '#A9BAFF' }),
         Object.assign(P('Liabilities', liabTotal, '#A30509', 'linear-gradient(135deg,#F06A6A,#A30509 55%,#640004)'), { tone: '#FF9A9A' })], debtTxt: 'Debt ratio ' + Math.round(liabTotal / (assetTotal || 1) * 100) + '%', debtCol: liabTotal / (assetTotal || 1) <= 0.3 ? '#4ADE80' : liabTotal / (assetTotal || 1) <= 0.5 ? '#FBBF24' : '#F87171',
@@ -1898,7 +1921,7 @@ class Component extends DCLogic {
       ...(() => { // Insight tabs: growth, CAGR, inflation, performance, ROI, savings and projections, all from the app's own figures
         const p1 = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(1) + '%', pp = (x) => (x * 100).toFixed(1) + '%', fs = (v) => (v < 0 ? '−' : '') + f(Math.abs(v)), sg = (v) => (v >= 0 ? '+' : '−') + f(Math.abs(v));
         const G = '#4ADE80', RD = '#F87171', GO = '#F2CF5B', AQ = '#5EEAD4', BL = '#7DB4FF', VI = '#C4A5FF', WH = '#F5F5F5', good = (v) => v >= 0 ? G : RD;
-        const DOTS = [12, 28, 45, 63, 78, 91].map((x, i) => ({ x, t: 4 + i % 3, d: -i * 0.9 }));
+        const DOTS = [12, 28, 45, 63, 78, 91].map((x, i) => ({ x, t: 20 + i % 3 * 5, d: -i * 0.9 }));
         const PL = st.plan || {}, num1 = (v, d) => v == null || isNaN(+v) ? d : +v, setP = (o) => set({ plan: Object.assign({}, PL, o) });
         const inf = num1(PL.inf, 5) / 100, YR = TODAY.getFullYear();
         const slide = (l, key, val, min, max, step, txt) => ({ l, val, min, max, step, v: txt, set: (e) => setP({ [key]: parseFloat(e.target.value) }) });
@@ -2119,7 +2142,7 @@ class Component extends DCLogic {
           if (!ALL.length) return card('lh0', RD, 'Liability history', 'Nothing owed', 'Add a loan or a due on the Liabilities page to see its history here', Object.assign({}, none, { how: ['The graph starts in the month your first loan or due began.'] }));
           const first2 = Math.min.apply(null, ALL.map((x) => x.from)), N = now - first2 + 1, V = Array.from({ length: N }, (_, k) => ALL.reduce((a, x) => a + x.at(first2 + k), 0)), tot = liabTotal, WR = A.filter((x) => x.l.kind === 'monthly' && x.O > 0 && nm(x.l.rate) > 0), wo = WR.reduce((a, x) => a + x.O, 0), wr = wo ? WR.reduce((a, x) => a + x.O * nm(x.l.rate), 0) / wo : 0;
           const RULE = 'Each month: balance = last balance × (1 + yearly rate ÷ 12) − EMI paid.', FIT = 'When this differs from the outstanding amount you typed, the difference is spread evenly over the months, so the last point is exactly what you owe today.';
-          if (lt === 'his') { const R0 = [['All', N], ['1Y', 13], ['3Y', 37], ['5Y', 61]], want = R0.find((x) => x[0] === st.lrng && (x[0] === 'All' || N > (x[0] === '1Y' ? 2 : x[1] - 24))) || R0[0], n = Math.min(N, want[1]), i0 = now - n + 1, W0 = V.slice(-n), room = Math.max(180, (document.getElementById('root').clientWidth || window.innerWidth) - 136), W = want[0] === 'All' ? room : Math.max(room, (n - 1) * 46 + 48);
+          if (lt === 'his') { const R0 = [['All', N], ['1Y', 13], ['3Y', 37], ['5Y', 61]], want = R0.find((x) => x[0] === st.lrng && (x[0] === 'All' || N > (x[0] === '1Y' ? 2 : x[1] - 24))) || R0[0], n = Math.min(N, want[1]), i0 = now - n + 1, W0 = V.slice(-n), room = Math.max(180, (this.nxW || (this.nxW = document.getElementById('root').clientWidth) || window.innerWidth) - 136), W = want[0] === 'All' ? room : Math.max(room, (n - 1) * 46 + 48);
             const mx0 = Math.max.apply(null, W0), mn0 = Math.min.apply(null, W0), raw = Math.max(1, (mx0 - (mn0 < mx0 * 0.6 ? 0 : mn0)) / 4), mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw), lo = mn0 < mx0 * 0.6 ? 0 : Math.floor(mn0 / step) * step, hi = Math.max(lo + step, Math.ceil(mx0 / step) * step);
             const X = (k) => 22 + (n > 1 ? k * (W - 44) / (n - 1) : (W - 44) / 2), Y = (v) => 12 + (hi - v) / (hi - lo) * 158, sel = st.lsel != null && st.lsel >= i0 && st.lsel <= now ? st.lsel - i0 : n - 1, m = i0 + sel, pv = sel > 0 ? W0[sel - 1] : V[N - n + sel - 1], dl = pv == null ? null : W0[sel] - pv, every = Math.max(1, Math.ceil(46 / ((W - 44) / Math.max(1, n - 1)) - 0.001)), hw = n > 1 ? (W - 44) / (n - 1) : W, line = W0.map((v, k) => (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' '), grid = []; for (let g = lo; g <= hi + step / 2; g += step) grid.push({ y: Y(g).toFixed(1), ty: (Y(g) + 3).toFixed(1), t: f(g) });
             const hiV = Math.max.apply(null, V), hiI = V.lastIndexOf(hiV), loAll = V[0], y12 = N > 12 ? V[N - 13] : V[0], ds = V.slice(1).map((v, k) => [v - V[k], first2 + k + 1]).filter((x) => x[0] < 0).slice(-12), pay = ds.length ? -ds.reduce((a, x) => a + x[0], 0) / ds.length : 0, go = (k) => () => set({ lsel: Math.max(i0, Math.min(now, m + k)) });
